@@ -2,7 +2,11 @@ import { useState, useEffect, useCallback } from "react";
 import { useNavigate } from "react-router-dom";
 import { Loader2, CreditCard, XCircle, CalendarDays } from "lucide-react";
 import bookingService from "../services/bookingService";
-import { formatCurrency, formatDate, getStatusBadgeClass } from "../utils/format";
+import {
+  formatCurrency,
+  formatDate,
+  getStatusBadgeClass,
+} from "../utils/format";
 
 const UserHistory = () => {
   const navigate = useNavigate();
@@ -15,7 +19,9 @@ const UserHistory = () => {
     setLoading(true);
     setError("");
     try {
-      const { bookings: data } = await bookingService.getMyBookings({ limit: 50 });
+      const { bookings: data } = await bookingService.getMyBookings({
+        limit: 50,
+      });
       setBookings(data || []);
     } catch (err) {
       setError(err.message || "Failed to load booking history.");
@@ -29,7 +35,9 @@ const UserHistory = () => {
   }, [loadBookings]);
 
   const handleCancel = async (bookingId) => {
-    const confirmed = window.confirm("Are you sure you want to cancel this booking?");
+    const confirmed = window.confirm(
+      "Are you sure you want to cancel this booking?",
+    );
     if (!confirmed) return;
 
     setActionLoadingId(bookingId);
@@ -55,7 +63,7 @@ const UserHistory = () => {
         </div>
         <button
           onClick={() => navigate("/booking")}
-          className="bg-blue-600 hover:bg-blue-700 px-4 py-2 rounded-xl text-sm font-semibold transition"
+          className="bg-sky-800 hover:bg-sky-900 px-4 py-2 rounded-xl text-sm font-semibold transition"
         >
           New Booking
         </button>
@@ -77,7 +85,7 @@ const UserHistory = () => {
           <p className="text-white font-medium">You have no bookings yet</p>
           <button
             onClick={() => navigate("/cars")}
-            className="mt-4 bg-blue-600 hover:bg-blue-700 px-4 py-2 rounded-xl text-sm text-white"
+            className="mt-4 bg-sky-800 hover:bg-sky-900 px-4 py-2 rounded-xl text-sm text-white"
           >
             Explore Vehicles
           </button>
@@ -94,10 +102,14 @@ const UserHistory = () => {
                   <span className="font-mono text-xs text-slate-400">
                     {booking.bookingCode}
                   </span>
-                  <span className={`px-2.5 py-0.5 rounded-full text-xs ${getStatusBadgeClass(booking.status)}`}>
+                  <span
+                    className={`px-2.5 py-0.5 rounded-full text-xs ${getStatusBadgeClass(booking.status)}`}
+                  >
                     {booking.status}
                   </span>
-                  <span className={`px-2.5 py-0.5 rounded-full text-xs ${getStatusBadgeClass(booking.paymentStatus)}`}>
+                  <span
+                    className={`px-2.5 py-0.5 rounded-full text-xs ${getStatusBadgeClass(booking.paymentStatus)}`}
+                  >
                     Payment: {booking.paymentStatus}
                   </span>
                 </div>
@@ -105,30 +117,40 @@ const UserHistory = () => {
                   {booking.car?.name || "Vehicle"}
                 </h3>
                 <p className="text-sm text-slate-400">
-                  {formatDate(booking.pickupDate)} → {formatDate(booking.returnDate)} (
-                  {booking.rentalDays} day{booking.rentalDays > 1 ? "s" : ""})
+                  {formatDate(booking.pickupDate)} →{" "}
+                  {formatDate(booking.returnDate)} ({booking.rentalDays} day
+                  {booking.rentalDays > 1 ? "s" : ""})
                 </p>
                 <p className="text-xs text-slate-500">
-                  Pickup: {booking.pickupLocation} • Return: {booking.returnLocation}
+                  Pickup: {booking.pickupLocation} • Return:{" "}
+                  {booking.returnLocation}
                 </p>
               </div>
 
               <div className="flex flex-col sm:flex-row sm:items-center gap-3">
                 <div className="text-left lg:text-right mr-2">
                   <p className="text-xs text-slate-400">Total Price</p>
-                  <p className="text-lg font-bold text-blue-400">
-                    {formatCurrency(booking.pricing?.totalPrice, booking.pricing?.currency)}
+                  <p className="text-lg font-bold text-sky-700">
+                    {formatCurrency(
+                      booking.pricing?.totalPrice,
+                      booking.pricing?.currency,
+                    )}
                   </p>
                 </div>
 
-                {booking.paymentStatus !== "Paid" && booking.status !== "Cancelled" && (
-                  <button
-                    onClick={() => navigate(`/checkout?bookingId=${booking._id}`, { state: { booking } })}
-                    className="flex items-center justify-center gap-1.5 bg-emerald-600 hover:bg-emerald-700 px-4 py-2 rounded-xl text-sm font-semibold transition"
-                  >
-                    <CreditCard size={15} /> Pay Now
-                  </button>
-                )}
+                {booking.paymentStatus !== "Paid" &&
+                  booking.status !== "Cancelled" && (
+                    <button
+                      onClick={() =>
+                        navigate(`/checkout?bookingId=${booking._id}`, {
+                          state: { booking },
+                        })
+                      }
+                      className="flex items-center justify-center gap-1.5 bg-emerald-600 hover:bg-emerald-700 px-4 py-2 rounded-xl text-sm font-semibold transition"
+                    >
+                      <CreditCard size={15} /> Pay Now
+                    </button>
+                  )}
 
                 {["Pending", "Confirmed"].includes(booking.status) && (
                   <button
@@ -137,7 +159,9 @@ const UserHistory = () => {
                     className="flex items-center justify-center gap-1.5 bg-red-600/20 hover:bg-red-600/30 border border-red-500/30 text-red-200 px-4 py-2 rounded-xl text-sm transition disabled:opacity-60"
                   >
                     <XCircle size={15} />
-                    {actionLoadingId === booking._id ? "Cancelling..." : "Cancel"}
+                    {actionLoadingId === booking._id
+                      ? "Cancelling..."
+                      : "Cancel"}
                   </button>
                 )}
               </div>

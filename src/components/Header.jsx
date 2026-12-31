@@ -1,13 +1,5 @@
 import { useState } from "react";
-import {
-  Menu,
-  Search,
-  User,
-  LogIn,
-  UserPlus,
-  Shield,
-  LogOut,
-} from "lucide-react";
+import { Menu, Search, User, Shield, LogOut } from "lucide-react";
 import Logo from "../assets/Car.png";
 import { useAuth } from "../context/AuthContext";
 import { useNavigate } from "react-router-dom";
@@ -59,7 +51,7 @@ const Header = ({ toggleSidebar, closeSidebar }) => {
           onClick={() =>
             navigate(user ? (isAdmin() ? "/admin" : "/main") : "/")
           }
-          className="font-bold text-sm md:text-lg tracking-tight hover:text-blue-400 transition"
+          className="font-bold text-sm md:text-lg tracking-tight hover:text-sky-700 transition"
         >
           HAHU Rentals
         </button>
@@ -79,21 +71,19 @@ const Header = ({ toggleSidebar, closeSidebar }) => {
         />
       </form>
 
-      <div className="flex items-center gap-2">
+      <div className="flex items-center gap-5">
         {!user ? (
           <>
             <button
               onClick={() => navigate("/login")}
-              className="flex items-center gap-1.5 bg-blue-600 hover:bg-blue-700 px-3 py-1.5 rounded-lg text-xs md:text-sm font-medium transition-colors"
+              className="flex items-center bg-sky-600 hover:bg-sky-700 px-4 py-2 rounded-lg text-xs md:text-sm font-medium transition-colors"
             >
-              <LogIn size={16} />
               <span className="hidden sm:inline">Login</span>
             </button>
             <button
               onClick={() => navigate("/register")}
-              className="flex items-center gap-1.5 bg-emerald-600 hover:bg-emerald-700 px-3 py-1.5 rounded-lg text-xs md:text-sm font-medium transition-colors"
+              className="flex items-center gap-1.5 bg-emerald-600 hover:bg-emerald-700 px-5 py-2 rounded-lg text-xs md:text-sm font-medium transition-colors"
             >
-              <UserPlus size={16} />
               <span className="hidden sm:inline">Register</span>
             </button>
           </>
@@ -106,7 +96,7 @@ const Header = ({ toggleSidebar, closeSidebar }) => {
               }
               className="hidden sm:flex items-center gap-2 rounded-lg bg-slate-800 hover:bg-slate-700 px-3 py-1.5 text-xs md:text-sm transition"
             >
-              <User size={15} className="text-blue-400" />
+              <User size={15} className="text-sky-700" />
               <span className="max-w-32 truncate">
                 {user.fullName || user.email}
               </span>
@@ -114,7 +104,7 @@ const Header = ({ toggleSidebar, closeSidebar }) => {
             {isAdmin() && (
               <button
                 onClick={() => navigate("/admin")}
-                className="flex items-center gap-1.5 bg-purple-600 hover:bg-purple-700 px-3 py-1.5 rounded-lg text-xs md:text-sm font-medium transition-colors"
+                className="flex items-center gap-1.5 bg-sky-800 hover:bg-sky-900 px-3 py-1.5 rounded-lg text-xs md:text-sm font-medium transition-colors"
               >
                 <Shield size={15} />
                 <span className="hidden sm:inline">Admin</span>

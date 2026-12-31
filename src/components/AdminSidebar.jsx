@@ -28,7 +28,7 @@ const AdminSidebar = ({ isOpen, toggleSidebar }) => {
     >
       <div className="flex items-center justify-between px-4 py-4 border-b border-slate-800">
         <div className="flex items-center gap-3">
-          <div className="h-9 w-9 rounded-xl bg-blue-600 flex items-center justify-center text-white font-bold shrink-0">
+          <div className="h-9 w-9 rounded-xl bg-sky-800 flex items-center justify-center text-white font-bold shrink-0">
             A
           </div>
           {isOpen && <span className="font-semibold text-sm">Admin Panel</span>}
@@ -46,7 +46,7 @@ const AdminSidebar = ({ isOpen, toggleSidebar }) => {
               className={({ isActive }) =>
                 `flex items-center gap-3 rounded-xl px-3 py-3 text-sm font-medium transition ${
                   isActive
-                    ? "bg-blue-600/20 text-blue-300 border border-blue-500/30"
+                    ? "bg-sky-800/20 text-sky-700 border border-blue-500/30"
                     : "text-slate-300 hover:bg-slate-800 hover:text-white"
                 }`
               }

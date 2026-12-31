@@ -32,7 +32,9 @@ const UserSettings = () => {
       if (result.token) {
         localStorage.setItem(TOKEN_STORAGE_KEY, result.token);
       }
-      setMessage("Password updated successfully. Other sessions have been signed out.");
+      setMessage(
+        "Password updated successfully. Other sessions have been signed out.",
+      );
       setForm({ currentPassword: "", newPassword: "", confirmPassword: "" });
     } catch (err) {
       setError(err.message || "Failed to change password.");
@@ -52,7 +54,7 @@ const UserSettings = () => {
 
       <div className="bg-slate-900 border border-slate-800 rounded-2xl p-6">
         <div className="flex items-center gap-2 mb-4">
-          <Lock size={18} className="text-blue-400" />
+          <Lock size={18} className="text-sky-700" />
           <h2 className="text-lg font-semibold">Change Password</h2>
         </div>
 
@@ -73,7 +75,9 @@ const UserSettings = () => {
             <input
               type="password"
               value={form.currentPassword}
-              onChange={(e) => setForm((p) => ({ ...p, currentPassword: e.target.value }))}
+              onChange={(e) =>
+                setForm((p) => ({ ...p, currentPassword: e.target.value }))
+              }
               required
               className="mt-1.5 w-full rounded-xl border border-slate-700 bg-slate-950 px-4 py-2.5 text-white outline-none focus:border-blue-500"
             />
@@ -84,7 +88,9 @@ const UserSettings = () => {
             <input
               type="password"
               value={form.newPassword}
-              onChange={(e) => setForm((p) => ({ ...p, newPassword: e.target.value }))}
+              onChange={(e) =>
+                setForm((p) => ({ ...p, newPassword: e.target.value }))
+              }
               placeholder="Min 8 characters with letters & numbers"
               required
               className="mt-1.5 w-full rounded-xl border border-slate-700 bg-slate-950 px-4 py-2.5 text-white outline-none focus:border-blue-500"
@@ -96,7 +102,9 @@ const UserSettings = () => {
             <input
               type="password"
               value={form.confirmPassword}
-              onChange={(e) => setForm((p) => ({ ...p, confirmPassword: e.target.value }))}
+              onChange={(e) =>
+                setForm((p) => ({ ...p, confirmPassword: e.target.value }))
+              }
               required
               className="mt-1.5 w-full rounded-xl border border-slate-700 bg-slate-950 px-4 py-2.5 text-white outline-none focus:border-blue-500"
             />
@@ -105,7 +113,7 @@ const UserSettings = () => {
           <button
             type="submit"
             disabled={saving}
-            className="flex items-center gap-2 bg-blue-600 hover:bg-blue-700 disabled:opacity-60 px-6 py-2.5 rounded-xl font-semibold text-sm transition"
+            className="flex items-center gap-2 bg-sky-800 hover:bg-sky-900 disabled:opacity-60 px-6 py-2.5 rounded-xl font-semibold text-sm transition"
           >
             {saving && <Loader2 size={15} className="animate-spin" />}
             Update Password

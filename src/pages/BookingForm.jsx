@@ -32,8 +32,10 @@ const BookingForm = () => {
   const [formData, setFormData] = useState({
     pickupDate: searchParams.get("pickupDate") || "",
     returnDate: searchParams.get("returnDate") || "",
-    pickupLocation: searchParams.get("place") || location.state?.car?.place || "",
-    returnLocation: searchParams.get("place") || location.state?.car?.place || "",
+    pickupLocation:
+      searchParams.get("place") || location.state?.car?.place || "",
+    returnLocation:
+      searchParams.get("place") || location.state?.car?.place || "",
     notes: "",
     options: {
       gps: false,
@@ -86,7 +88,10 @@ const BookingForm = () => {
         return;
       }
       if (new Date(formData.returnDate) <= new Date(formData.pickupDate)) {
-        setAvailability({ available: false, reason: "Return date must be after pickup date." });
+        setAvailability({
+          available: false,
+          reason: "Return date must be after pickup date.",
+        });
         return;
       }
       setCheckingAvailability(true);
@@ -113,13 +118,14 @@ const BookingForm = () => {
         insurance: 350,
         childSeat: 100,
       },
-    [publicSettings]
+    [publicSettings],
   );
 
   const estimate = useMemo(() => {
     if (!car || !formData.pickupDate || !formData.returnDate) return null;
     const diffMs =
-      new Date(formData.returnDate).getTime() - new Date(formData.pickupDate).getTime();
+      new Date(formData.returnDate).getTime() -
+      new Date(formData.pickupDate).getTime();
     const days = Math.ceil(diffMs / (1000 * 60 * 60 * 24));
     if (days < 1) return null;
 
@@ -130,7 +136,13 @@ const BookingForm = () => {
       (formData.options.childSeat ? addonPrices.childSeat * days : 0);
 
     return { days, basePrice, addonsPrice, total: basePrice + addonsPrice };
-  }, [car, formData.pickupDate, formData.returnDate, formData.options, addonPrices]);
+  }, [
+    car,
+    formData.pickupDate,
+    formData.returnDate,
+    formData.options,
+    addonPrices,
+  ]);
 
   const handleChange = (e) => {
     const { name, value, type, checked } = e.target;
@@ -157,7 +169,9 @@ const BookingForm = () => {
       return;
     }
     if (availability && !availability.available) {
-      setError(availability.reason || "Vehicle is not available for these dates.");
+      setError(
+        availability.reason || "Vehicle is not available for these dates.",
+      );
       return;
     }
 
@@ -198,7 +212,8 @@ const BookingForm = () => {
       <div>
         <h1 className="text-2xl md:text-3xl font-bold">Reserve a Vehicle</h1>
         <p className="text-sm text-slate-400 mt-1">
-          Select your vehicle and dates. Final total is verified and calculated securely on our server.
+          Select your vehicle and dates. Final total is verified and calculated
+          securely on our server.
         </p>
       </div>
 
@@ -229,7 +244,8 @@ const BookingForm = () => {
                 .filter((c) => c.isAvailable)
                 .map((c) => (
                   <option key={c._id} value={c._id}>
-                    {c.name} ({c.place}) — {formatCurrency(c.pricePerDay, c.currency)}/day
+                    {c.name} ({c.place}) —{" "}
+                    {formatCurrency(c.pricePerDay, c.currency)}/day
                   </option>
                 ))}
             </select>
@@ -238,7 +254,7 @@ const BookingForm = () => {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
               <label className="flex items-center gap-1.5 text-sm font-medium text-slate-300 mb-2">
-                <Calendar size={14} className="text-blue-400" /> Pickup Date
+                <Calendar size={14} className="text-sky-700" /> Pickup Date
               </label>
               <input
                 type="date"
@@ -252,7 +268,7 @@ const BookingForm = () => {
             </div>
             <div>
               <label className="flex items-center gap-1.5 text-sm font-medium text-slate-300 mb-2">
-                <Calendar size={14} className="text-blue-400" /> Return Date
+                <Calendar size={14} className="text-sky-700" /> Return Date
               </label>
               <input
                 type="date"
@@ -268,7 +284,8 @@ const BookingForm = () => {
 
           {checkingAvailability && (
             <div className="flex items-center gap-2 text-xs text-slate-400">
-              <Loader2 size={14} className="animate-spin" /> Checking vehicle availability...
+              <Loader2 size={14} className="animate-spin" /> Checking vehicle
+              availability...
             </div>
           )}
 
@@ -282,12 +299,14 @@ const BookingForm = () => {
             >
               {availability.available ? (
                 <>
-                  <CheckCircle2 size={16} /> Vehicle is available for these dates!
+                  <CheckCircle2 size={16} /> Vehicle is available for these
+                  dates!
                 </>
               ) : (
                 <>
                   <AlertCircle size={16} />{" "}
-                  {availability.reason || "Vehicle is already booked for overlapping dates."}
+                  {availability.reason ||
+                    "Vehicle is already booked for overlapping dates."}
                 </>
               )}
             </div>
@@ -296,7 +315,7 @@ const BookingForm = () => {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
               <label className="flex items-center gap-1.5 text-sm font-medium text-slate-300 mb-2">
-                <MapPin size={14} className="text-blue-400" /> Pickup Location
+                <MapPin size={14} className="text-sky-700" /> Pickup Location
               </label>
               <input
                 type="text"
@@ -310,7 +329,7 @@ const BookingForm = () => {
             </div>
             <div>
               <label className="flex items-center gap-1.5 text-sm font-medium text-slate-300 mb-2">
-                <MapPin size={14} className="text-blue-400" /> Return Location
+                <MapPin size={14} className="text-sky-700" /> Return Location
               </label>
               <input
                 type="text"
@@ -325,7 +344,9 @@ const BookingForm = () => {
           </div>
 
           <div>
-            <h3 className="text-sm font-semibold text-slate-200 mb-3">Optional Add-ons</h3>
+            <h3 className="text-sm font-semibold text-slate-200 mb-3">
+              Optional Add-ons
+            </h3>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
               <label className="flex items-center gap-2 rounded-xl border border-slate-800 bg-slate-950 p-3 text-sm cursor-pointer hover:border-blue-500/40">
                 <input
@@ -376,7 +397,8 @@ const BookingForm = () => {
 
           <div>
             <label className="block text-sm font-medium text-slate-300 mb-2">
-              Notes <span className="text-slate-500 font-normal">(optional)</span>
+              Notes{" "}
+              <span className="text-slate-500 font-normal">(optional)</span>
             </label>
             <textarea
               name="notes"
@@ -391,11 +413,17 @@ const BookingForm = () => {
           <div className="flex flex-col sm:flex-row gap-3 pt-2">
             <button
               type="submit"
-              disabled={submitting || checkingAvailability || (availability && !availability.available)}
-              className="flex-1 flex items-center justify-center gap-2 bg-blue-600 hover:bg-blue-700 disabled:bg-slate-700 py-3 px-6 rounded-xl font-semibold transition"
+              disabled={
+                submitting ||
+                checkingAvailability ||
+                (availability && !availability.available)
+              }
+              className="flex-1 flex items-center justify-center gap-2 bg-sky-800 hover:bg-sky-900 disabled:bg-slate-700 py-3 px-6 rounded-xl font-semibold transition"
             >
               {submitting && <Loader2 size={16} className="animate-spin" />}
-              {submitting ? "Creating Booking..." : "Create Booking & Continue to Payment"}
+              {submitting
+                ? "Creating Booking..."
+                : "Create Booking & Continue to Payment"}
             </button>
             <button
               type="button"
@@ -456,7 +484,9 @@ const BookingForm = () => {
             <div className="border-t border-slate-800 pt-4 space-y-2 text-sm">
               <div className="flex justify-between text-slate-300">
                 <span>Duration</span>
-                <span>{estimate.days} day{estimate.days > 1 ? "s" : ""}</span>
+                <span>
+                  {estimate.days} day{estimate.days > 1 ? "s" : ""}
+                </span>
               </div>
               <div className="flex justify-between text-slate-300">
                 <span>Base rental</span>
@@ -465,17 +495,20 @@ const BookingForm = () => {
               {estimate.addonsPrice > 0 && (
                 <div className="flex justify-between text-slate-300">
                   <span>Add-ons</span>
-                  <span>{formatCurrency(estimate.addonsPrice, car?.currency)}</span>
+                  <span>
+                    {formatCurrency(estimate.addonsPrice, car?.currency)}
+                  </span>
                 </div>
               )}
               <div className="flex justify-between font-bold text-white text-base pt-2 border-t border-slate-800">
                 <span>Estimated Total</span>
-                <span className="text-blue-400">
+                <span className="text-sky-700">
                   {formatCurrency(estimate.total, car?.currency)}
                 </span>
               </div>
               <p className="text-xs text-slate-500">
-                Exact total is recalculated on the backend when your booking is saved.
+                Exact total is recalculated on the backend when your booking is
+                saved.
               </p>
             </div>
           )}

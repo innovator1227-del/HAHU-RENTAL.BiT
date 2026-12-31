@@ -1,7 +1,11 @@
 import { useState, useEffect } from "react";
 import { Loader2, Wallet, CreditCard } from "lucide-react";
 import paymentService from "../services/paymentService";
-import { formatCurrency, formatDate, getStatusBadgeClass } from "../utils/format";
+import {
+  formatCurrency,
+  formatDate,
+  getStatusBadgeClass,
+} from "../utils/format";
 
 const UserWallet = () => {
   const [payments, setPayments] = useState([]);
@@ -12,7 +16,9 @@ const UserWallet = () => {
     paymentService
       .getMyPayments({ limit: 50 })
       .then(({ payments: data }) => setPayments(data || []))
-      .catch((err) => setError(err.message || "Failed to load payment history."))
+      .catch((err) =>
+        setError(err.message || "Failed to load payment history."),
+      )
       .finally(() => setLoading(false));
   }, []);
 
@@ -43,7 +49,7 @@ const UserWallet = () => {
         <div className="bg-slate-900 border border-slate-800 rounded-2xl p-5">
           <div className="flex items-center justify-between text-slate-400 text-sm">
             <span>Transactions</span>
-            <CreditCard size={18} className="text-blue-400" />
+            <CreditCard size={18} className="text-sky-700" />
           </div>
           <p className="text-2xl font-bold mt-2">{payments.length}</p>
         </div>
@@ -80,7 +86,9 @@ const UserWallet = () => {
               <tbody className="divide-y divide-slate-800">
                 {payments.map((payment) => (
                   <tr key={payment._id} className="hover:bg-slate-800/30">
-                    <td className="px-4 py-3 font-mono text-xs">{payment.txRef}</td>
+                    <td className="px-4 py-3 font-mono text-xs">
+                      {payment.txRef}
+                    </td>
                     <td className="px-4 py-3">
                       <span className="font-mono text-xs text-slate-300">
                         {payment.booking?.bookingCode || "—"}
@@ -89,12 +97,16 @@ const UserWallet = () => {
                         {payment.booking?.car?.name || ""}
                       </span>
                     </td>
-                    <td className="px-4 py-3 uppercase text-xs">{payment.provider}</td>
+                    <td className="px-4 py-3 uppercase text-xs">
+                      {payment.provider}
+                    </td>
                     <td className="px-4 py-3 font-semibold">
                       {formatCurrency(payment.amount, payment.currency)}
                     </td>
                     <td className="px-4 py-3">
-                      <span className={`px-2.5 py-0.5 rounded-full text-xs ${getStatusBadgeClass(payment.status)}`}>
+                      <span
+                        className={`px-2.5 py-0.5 rounded-full text-xs ${getStatusBadgeClass(payment.status)}`}
+                      >
                         {payment.status}
                       </span>
                     </td>

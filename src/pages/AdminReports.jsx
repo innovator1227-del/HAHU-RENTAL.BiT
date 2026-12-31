@@ -2,7 +2,11 @@ import { useState, useEffect } from "react";
 import { Loader2, CreditCard, BarChart3, AlertCircle } from "lucide-react";
 import adminService from "../services/adminService";
 import paymentService from "../services/paymentService";
-import { formatCurrency, formatDate, getStatusBadgeClass } from "../utils/format";
+import {
+  formatCurrency,
+  formatDate,
+  getStatusBadgeClass,
+} from "../utils/format";
 
 const AdminReports = () => {
   const [overview, setOverview] = useState(null);
@@ -11,7 +15,10 @@ const AdminReports = () => {
   const [error, setError] = useState("");
 
   useEffect(() => {
-    Promise.all([adminService.getDashboard(), paymentService.getAllPayments({ limit: 100 })])
+    Promise.all([
+      adminService.getDashboard(),
+      paymentService.getAllPayments({ limit: 100 }),
+    ])
       .then(([dash, payRes]) => {
         setOverview(dash);
         setPayments(payRes.payments || []);
@@ -23,7 +30,8 @@ const AdminReports = () => {
   if (loading) {
     return (
       <div className="flex items-center justify-center py-16 text-slate-400 gap-2">
-        <Loader2 className="animate-spin" size={20} /> Loading reports & payments...
+        <Loader2 className="animate-spin" size={20} /> Loading reports &
+        payments...
       </div>
     );
   }
@@ -60,9 +68,11 @@ const AdminReports = () => {
         <div className="bg-slate-900 border border-slate-800 rounded-2xl p-5">
           <div className="flex items-center justify-between text-sm text-slate-400">
             <span>Verified Transactions</span>
-            <BarChart3 size={18} className="text-blue-400" />
+            <BarChart3 size={18} className="text-sky-700" />
           </div>
-          <p className="text-2xl font-bold mt-2">{stats.verifiedPaymentsCount ?? 0}</p>
+          <p className="text-2xl font-bold mt-2">
+            {stats.verifiedPaymentsCount ?? 0}
+          </p>
         </div>
 
         <div className="bg-slate-900 border border-slate-800 rounded-2xl p-5">
@@ -71,23 +81,31 @@ const AdminReports = () => {
             <CreditCard size={18} className="text-cyan-400" />
           </div>
           <p className="text-lg font-bold mt-2">
-            {overview?.paymentGateway?.chapaConfigured ? "Configured" : "Not Configured"}
+            {overview?.paymentGateway?.chapaConfigured
+              ? "Configured"
+              : "Not Configured"}
           </p>
         </div>
       </div>
 
       {monthlyRevenue.length > 0 && (
         <div className="bg-slate-900 border border-slate-800 rounded-2xl p-5">
-          <h2 className="text-lg font-semibold mb-4">Monthly Verified Revenue</h2>
+          <h2 className="text-lg font-semibold mb-4">
+            Monthly Verified Revenue
+          </h2>
           <div className="space-y-3">
             {monthlyRevenue.map((item) => {
               const max = Math.max(...monthlyRevenue.map((m) => m.revenue), 1);
               const pct = Math.round((item.revenue / max) * 100);
               return (
-                <div key={`${item._id.year}-${item._id.month}`} className="space-y-1">
+                <div
+                  key={`${item._id.year}-${item._id.month}`}
+                  className="space-y-1"
+                >
                   <div className="flex justify-between text-xs text-slate-300">
                     <span>
-                      {item._id.year}-{String(item._id.month).padStart(2, "0")} ({item.transactions} tx)
+                      {item._id.year}-{String(item._id.month).padStart(2, "0")}{" "}
+                      ({item.transactions} tx)
                     </span>
                     <span className="font-semibold text-emerald-400">
                       {formatCurrency(item.revenue, stats.currency)}
@@ -108,10 +126,14 @@ const AdminReports = () => {
 
       <div className="bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden">
         <div className="p-5 border-b border-slate-800">
-          <h2 className="text-lg font-semibold">All Payment Transactions ({payments.length})</h2>
+          <h2 className="text-lg font-semibold">
+            All Payment Transactions ({payments.length})
+          </h2>
         </div>
         {payments.length === 0 ? (
-          <p className="p-10 text-center text-sm text-slate-400">No payments recorded yet.</p>
+          <p className="p-10 text-center text-sm text-slate-400">
+            No payments recorded yet.
+          </p>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-left text-sm">
@@ -140,7 +162,9 @@ const AdminReports = () => {
                       {formatCurrency(p.amount, p.currency)}
                     </td>
                     <td className="px-4 py-3">
-                      <span className={`px-2.5 py-0.5 rounded-full text-xs ${getStatusBadgeClass(p.status)}`}>
+                      <span
+                        className={`px-2.5 py-0.5 rounded-full text-xs ${getStatusBadgeClass(p.status)}`}
+                      >
                         {p.status}
                       </span>
                     </td>

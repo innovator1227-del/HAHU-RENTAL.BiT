@@ -15,14 +15,15 @@ export default function Login() {
         </Link>
 
         <div className="text-center">
-          <p className="text-xs uppercase tracking-[0.35em] text-blue-400 font-semibold">
+          <p className="text-xs uppercase tracking-[0.35em] text-sky-700 font-semibold">
             Welcome Back
           </p>
           <h1 className="mt-3 text-3xl md:text-4xl font-bold text-white">
             Choose Your Access
           </h1>
           <p className="mt-3 text-sm text-slate-400 max-w-md mx-auto leading-6">
-            Select how you want to continue. Customers explore and book vehicles; administrators manage the fleet, bookings, and payments.
+            Select how you want to continue. Customers explore and book
+            vehicles; administrators manage the fleet, bookings, and payments.
           </p>
         </div>
 
@@ -34,7 +35,9 @@ export default function Login() {
             <div className="flex flex-col items-center gap-2">
               <User size={24} />
               <span>User Login</span>
-              <span className="text-xs font-normal text-blue-100/80">Browse & rent cars</span>
+              <span className="text-xs font-normal text-blue-100/80">
+                Browse & rent cars
+              </span>
             </div>
           </button>
 
@@ -45,7 +48,9 @@ export default function Login() {
             <div className="flex flex-col items-center gap-2">
               <ShieldCheck size={24} />
               <span>Admin Login</span>
-              <span className="text-xs font-normal text-emerald-100/80">Manage platform</span>
+              <span className="text-xs font-normal text-emerald-100/80">
+                Manage platform
+              </span>
             </div>
           </button>
 
@@ -56,7 +61,9 @@ export default function Login() {
             <div className="flex flex-col items-center gap-2">
               <UserPlus size={24} />
               <span>Register</span>
-              <span className="text-xs font-normal text-slate-300">Create account</span>
+              <span className="text-xs font-normal text-slate-300">
+                Create account
+              </span>
             </div>
           </button>
         </div>

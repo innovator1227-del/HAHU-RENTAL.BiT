@@ -77,7 +77,8 @@ const AdminSettings = () => {
       <div>
         <h1 className="text-2xl font-bold">Platform Settings</h1>
         <p className="text-sm text-slate-400 mt-1">
-          Configure pricing add-ons, cancellation policy, and company contact details.
+          Configure pricing add-ons, cancellation policy, and company contact
+          details.
         </p>
       </div>
 
@@ -97,7 +98,7 @@ const AdminSettings = () => {
         className="bg-slate-900 border border-slate-800 rounded-2xl p-6 space-y-5"
       >
         <div className="flex items-center gap-2 text-lg font-semibold">
-          <Settings size={18} className="text-blue-400" /> General Configuration
+          <Settings size={18} className="text-sky-700" /> General Configuration
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -106,7 +107,9 @@ const AdminSettings = () => {
             <input
               type="text"
               value={form.companyName}
-              onChange={(e) => setForm((p) => ({ ...p, companyName: e.target.value }))}
+              onChange={(e) =>
+                setForm((p) => ({ ...p, companyName: e.target.value }))
+              }
               className="mt-1 w-full bg-slate-950 border border-slate-700 rounded-xl px-4 py-2.5 text-sm"
             />
           </label>
@@ -115,7 +118,9 @@ const AdminSettings = () => {
             <input
               type="email"
               value={form.supportEmail}
-              onChange={(e) => setForm((p) => ({ ...p, supportEmail: e.target.value }))}
+              onChange={(e) =>
+                setForm((p) => ({ ...p, supportEmail: e.target.value }))
+              }
               className="mt-1 w-full bg-slate-950 border border-slate-700 rounded-xl px-4 py-2.5 text-sm"
             />
           </label>
@@ -124,7 +129,9 @@ const AdminSettings = () => {
             <input
               type="text"
               value={form.supportPhone}
-              onChange={(e) => setForm((p) => ({ ...p, supportPhone: e.target.value }))}
+              onChange={(e) =>
+                setForm((p) => ({ ...p, supportPhone: e.target.value }))
+              }
               className="mt-1 w-full bg-slate-950 border border-slate-700 rounded-xl px-4 py-2.5 text-sm"
             />
           </label>
@@ -133,7 +140,9 @@ const AdminSettings = () => {
             <input
               type="text"
               value={form.headquarters}
-              onChange={(e) => setForm((p) => ({ ...p, headquarters: e.target.value }))}
+              onChange={(e) =>
+                setForm((p) => ({ ...p, headquarters: e.target.value }))
+              }
               className="mt-1 w-full bg-slate-950 border border-slate-700 rounded-xl px-4 py-2.5 text-sm"
             />
           </label>
@@ -141,7 +150,9 @@ const AdminSettings = () => {
             <span className="text-xs text-slate-400">Default Currency</span>
             <select
               value={form.defaultCurrency}
-              onChange={(e) => setForm((p) => ({ ...p, defaultCurrency: e.target.value }))}
+              onChange={(e) =>
+                setForm((p) => ({ ...p, defaultCurrency: e.target.value }))
+              }
               className="mt-1 w-full bg-slate-950 border border-slate-700 rounded-xl px-4 py-2.5 text-sm"
             >
               <option value="ETB">ETB</option>
@@ -149,13 +160,18 @@ const AdminSettings = () => {
             </select>
           </label>
           <label className="block">
-            <span className="text-xs text-slate-400">Free Cancellation Window (hours)</span>
+            <span className="text-xs text-slate-400">
+              Free Cancellation Window (hours)
+            </span>
             <input
               type="number"
               min="0"
               value={form.cancellationPolicyHours}
               onChange={(e) =>
-                setForm((p) => ({ ...p, cancellationPolicyHours: e.target.value }))
+                setForm((p) => ({
+                  ...p,
+                  cancellationPolicyHours: e.target.value,
+                }))
               }
               className="mt-1 w-full bg-slate-950 border border-slate-700 rounded-xl px-4 py-2.5 text-sm"
             />
@@ -163,7 +179,9 @@ const AdminSettings = () => {
         </div>
 
         <div className="border-t border-slate-800 pt-4">
-          <h3 className="text-sm font-semibold mb-3">Server-Side Add-on Prices (per day)</h3>
+          <h3 className="text-sm font-semibold mb-3">
+            Server-Side Add-on Prices (per day)
+          </h3>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             <label className="block">
               <span className="text-xs text-slate-400">GPS Navigation</span>
@@ -189,7 +207,10 @@ const AdminSettings = () => {
                 onChange={(e) =>
                   setForm((p) => ({
                     ...p,
-                    addonPrices: { ...p.addonPrices, insurance: e.target.value },
+                    addonPrices: {
+                      ...p.addonPrices,
+                      insurance: e.target.value,
+                    },
                   }))
                 }
                 className="mt-1 w-full bg-slate-950 border border-slate-700 rounded-xl px-4 py-2.5 text-sm"
@@ -204,7 +225,10 @@ const AdminSettings = () => {
                 onChange={(e) =>
                   setForm((p) => ({
                     ...p,
-                    addonPrices: { ...p.addonPrices, childSeat: e.target.value },
+                    addonPrices: {
+                      ...p.addonPrices,
+                      childSeat: e.target.value,
+                    },
                   }))
                 }
                 className="mt-1 w-full bg-slate-950 border border-slate-700 rounded-xl px-4 py-2.5 text-sm"
@@ -216,7 +240,7 @@ const AdminSettings = () => {
         <button
           type="submit"
           disabled={saving}
-          className="flex items-center gap-2 bg-blue-600 hover:bg-blue-700 disabled:opacity-60 px-6 py-2.5 rounded-xl text-sm font-semibold transition"
+          className="flex items-center gap-2 bg-sky-800 hover:bg-sky-900 disabled:opacity-60 px-6 py-2.5 rounded-xl text-sm font-semibold transition"
         >
           {saving && <Loader2 size={15} className="animate-spin" />}
           Save Settings

@@ -32,7 +32,9 @@ const UserFavorite = () => {
     <div className="space-y-6">
       <div>
         <h1 className="text-2xl font-bold">Favorite Vehicles</h1>
-        <p className="text-sm text-slate-400 mt-1">Vehicles you saved for quick access.</p>
+        <p className="text-sm text-slate-400 mt-1">
+          Vehicles you saved for quick access.
+        </p>
       </div>
 
       {error && (
@@ -51,7 +53,7 @@ const UserFavorite = () => {
           <p className="text-white font-medium">No favorite cars saved yet</p>
           <button
             onClick={() => navigate("/cars")}
-            className="mt-4 bg-blue-600 hover:bg-blue-700 px-4 py-2 rounded-xl text-sm text-white"
+            className="mt-4 bg-sky-800 hover:bg-sky-900 px-4 py-2 rounded-xl text-sm text-white"
           >
             Browse Vehicles
           </button>
@@ -92,8 +94,10 @@ const UserFavorite = () => {
                     {formatCurrency(car.pricePerDay, car.currency)}/day
                   </span>
                   <button
-                    onClick={() => navigate(`/booking?carId=${car._id}`, { state: { car } })}
-                    className="bg-blue-600 hover:bg-blue-700 px-4 py-1.5 rounded-lg text-xs font-semibold"
+                    onClick={() =>
+                      navigate(`/booking?carId=${car._id}`, { state: { car } })
+                    }
+                    className="bg-sky-800 hover:bg-sky-900 px-4 py-1.5 rounded-lg text-xs font-semibold"
                   >
                     Book Now
                   </button>

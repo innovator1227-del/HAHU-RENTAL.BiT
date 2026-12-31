@@ -1,9 +1,19 @@
 import { useState, useEffect, useCallback } from "react";
 import { Loader2, AlertCircle, RefreshCw } from "lucide-react";
 import bookingService from "../services/bookingService";
-import { formatCurrency, formatDate, getStatusBadgeClass } from "../utils/format";
+import {
+  formatCurrency,
+  formatDate,
+  getStatusBadgeClass,
+} from "../utils/format";
 
-const BOOKING_STATUSES = ["Pending", "Confirmed", "Active", "Completed", "Cancelled"];
+const BOOKING_STATUSES = [
+  "Pending",
+  "Confirmed",
+  "Active",
+  "Completed",
+  "Cancelled",
+];
 
 const AdminBookings = () => {
   const [bookings, setBookings] = useState([]);
@@ -63,7 +73,9 @@ const AdminBookings = () => {
           >
             <option value="">All Statuses</option>
             {BOOKING_STATUSES.map((s) => (
-              <option key={s} value={s}>{s}</option>
+              <option key={s} value={s}>
+                {s}
+              </option>
             ))}
           </select>
           <button
@@ -108,38 +120,61 @@ const AdminBookings = () => {
               <tbody className="divide-y divide-slate-800">
                 {bookings.map((booking) => (
                   <tr key={booking._id} className="hover:bg-slate-800/30">
-                    <td className="px-4 py-3 font-mono text-xs">{booking.bookingCode}</td>
+                    <td className="px-4 py-3 font-mono text-xs">
+                      {booking.bookingCode}
+                    </td>
                     <td className="px-4 py-3">
-                      <p className="font-medium">{booking.user?.fullName || "—"}</p>
-                      <p className="text-xs text-slate-400">{booking.user?.email}</p>
+                      <p className="font-medium">
+                        {booking.user?.fullName || "—"}
+                      </p>
+                      <p className="text-xs text-slate-400">
+                        {booking.user?.email}
+                      </p>
                     </td>
                     <td className="px-4 py-3">{booking.car?.name || "—"}</td>
                     <td className="px-4 py-3 text-xs text-slate-300">
-                      {formatDate(booking.pickupDate)} → {formatDate(booking.returnDate)}
-                      <span className="block text-slate-500">{booking.rentalDays} days</span>
+                      {formatDate(booking.pickupDate)} →{" "}
+                      {formatDate(booking.returnDate)}
+                      <span className="block text-slate-500">
+                        {booking.rentalDays} days
+                      </span>
                     </td>
-                    <td className="px-4 py-3 font-semibold text-blue-400">
-                      {formatCurrency(booking.pricing?.totalPrice, booking.pricing?.currency)}
+                    <td className="px-4 py-3 font-semibold text-sky-700">
+                      {formatCurrency(
+                        booking.pricing?.totalPrice,
+                        booking.pricing?.currency,
+                      )}
                     </td>
                     <td className="px-4 py-3">
-                      <span className={`px-2.5 py-0.5 rounded-full text-xs ${getStatusBadgeClass(booking.paymentStatus)}`}>
+                      <span
+                        className={`px-2.5 py-0.5 rounded-full text-xs ${getStatusBadgeClass(booking.paymentStatus)}`}
+                      >
                         {booking.paymentStatus}
                       </span>
                     </td>
                     <td className="px-4 py-3">
-                      <span className={`px-2.5 py-0.5 rounded-full text-xs ${getStatusBadgeClass(booking.status)}`}>
+                      <span
+                        className={`px-2.5 py-0.5 rounded-full text-xs ${getStatusBadgeClass(booking.status)}`}
+                      >
                         {booking.status}
                       </span>
                     </td>
                     <td className="px-4 py-3">
                       <select
-                        disabled={updatingId === booking._id || ["Completed", "Cancelled"].includes(booking.status)}
+                        disabled={
+                          updatingId === booking._id ||
+                          ["Completed", "Cancelled"].includes(booking.status)
+                        }
                         value={booking.status}
-                        onChange={(e) => handleStatusChange(booking._id, e.target.value)}
+                        onChange={(e) =>
+                          handleStatusChange(booking._id, e.target.value)
+                        }
                         className="bg-slate-950 border border-slate-700 rounded-lg px-2 py-1 text-xs disabled:opacity-50"
                       >
                         {BOOKING_STATUSES.map((s) => (
-                          <option key={s} value={s}>{s}</option>
+                          <option key={s} value={s}>
+                            {s}
+                          </option>
                         ))}
                       </select>
                     </td>

@@ -47,9 +47,14 @@ const UserCars = () => {
     setError("");
     try {
       const cleanParams = Object.fromEntries(
-        Object.entries(activeFilters).filter(([, v]) => v !== "" && v !== undefined)
+        Object.entries(activeFilters).filter(
+          ([, v]) => v !== "" && v !== undefined,
+        ),
       );
-      const { cars: data } = await carService.listCars({ limit: 50, ...cleanParams });
+      const { cars: data } = await carService.listCars({
+        limit: 50,
+        ...cleanParams,
+      });
       setCars(data || []);
     } catch (err) {
       setError(err.message || "Failed to load vehicles.");
@@ -108,7 +113,8 @@ const UserCars = () => {
       <div>
         <h1 className="text-2xl font-bold">Browse & Filter Vehicles</h1>
         <p className="text-sm text-slate-400 mt-1">
-          Find the right vehicle by brand, category, price, location, or travel dates.
+          Find the right vehicle by brand, category, price, location, or travel
+          dates.
         </p>
       </div>
 
@@ -119,46 +125,65 @@ const UserCars = () => {
       >
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
           <div className="relative">
-            <Search size={15} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
+            <Search
+              size={15}
+              className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400"
+            />
             <input
               type="text"
               placeholder="Search name, model..."
               value={filters.search}
-              onChange={(e) => setFilters((p) => ({ ...p, search: e.target.value }))}
+              onChange={(e) =>
+                setFilters((p) => ({ ...p, search: e.target.value }))
+              }
               className="w-full bg-slate-950 border border-slate-700 rounded-xl pl-9 pr-3 py-2.5 text-sm outline-none focus:border-blue-500"
             />
           </div>
 
           <select
             value={filters.brand}
-            onChange={(e) => setFilters((p) => ({ ...p, brand: e.target.value }))}
+            onChange={(e) =>
+              setFilters((p) => ({ ...p, brand: e.target.value }))
+            }
             className="bg-slate-950 border border-slate-700 rounded-xl px-3 py-2.5 text-sm outline-none focus:border-blue-500"
           >
             <option value="">All Brands</option>
             {filtersMeta.brands.map((b) => (
-              <option key={b} value={b}>{b}</option>
+              <option key={b} value={b}>
+                {b}
+              </option>
             ))}
           </select>
 
           <select
             value={filters.category}
-            onChange={(e) => setFilters((p) => ({ ...p, category: e.target.value }))}
+            onChange={(e) =>
+              setFilters((p) => ({ ...p, category: e.target.value }))
+            }
             className="bg-slate-950 border border-slate-700 rounded-xl px-3 py-2.5 text-sm outline-none focus:border-blue-500"
           >
             <option value="">All Categories</option>
-            {["Economy", "Sedan", "SUV", "Luxury", "VIP", "Van", "Pickup"].map((c) => (
-              <option key={c} value={c}>{c}</option>
-            ))}
+            {["Economy", "Sedan", "SUV", "Luxury", "VIP", "Van", "Pickup"].map(
+              (c) => (
+                <option key={c} value={c}>
+                  {c}
+                </option>
+              ),
+            )}
           </select>
 
           <select
             value={filters.place}
-            onChange={(e) => setFilters((p) => ({ ...p, place: e.target.value }))}
+            onChange={(e) =>
+              setFilters((p) => ({ ...p, place: e.target.value }))
+            }
             className="bg-slate-950 border border-slate-700 rounded-xl px-3 py-2.5 text-sm outline-none focus:border-blue-500"
           >
             <option value="">All Locations</option>
             {filtersMeta.places.map((p) => (
-              <option key={p} value={p}>{p}</option>
+              <option key={p} value={p}>
+                {p}
+              </option>
             ))}
           </select>
 
@@ -167,7 +192,9 @@ const UserCars = () => {
             min="0"
             placeholder="Min Price / day"
             value={filters.minPrice}
-            onChange={(e) => setFilters((p) => ({ ...p, minPrice: e.target.value }))}
+            onChange={(e) =>
+              setFilters((p) => ({ ...p, minPrice: e.target.value }))
+            }
             className="bg-slate-950 border border-slate-700 rounded-xl px-3 py-2.5 text-sm outline-none focus:border-blue-500"
           />
 
@@ -176,20 +203,26 @@ const UserCars = () => {
             min="0"
             placeholder="Max Price / day"
             value={filters.maxPrice}
-            onChange={(e) => setFilters((p) => ({ ...p, maxPrice: e.target.value }))}
+            onChange={(e) =>
+              setFilters((p) => ({ ...p, maxPrice: e.target.value }))
+            }
             className="bg-slate-950 border border-slate-700 rounded-xl px-3 py-2.5 text-sm outline-none focus:border-blue-500"
           />
 
           <input
             type="date"
             value={filters.pickupDate}
-            onChange={(e) => setFilters((p) => ({ ...p, pickupDate: e.target.value }))}
+            onChange={(e) =>
+              setFilters((p) => ({ ...p, pickupDate: e.target.value }))
+            }
             className="bg-slate-950 border border-slate-700 rounded-xl px-3 py-2.5 text-sm outline-none focus:border-blue-500"
           />
 
           <select
             value={filters.sort}
-            onChange={(e) => setFilters((p) => ({ ...p, sort: e.target.value }))}
+            onChange={(e) =>
+              setFilters((p) => ({ ...p, sort: e.target.value }))
+            }
             className="bg-slate-950 border border-slate-700 rounded-xl px-3 py-2.5 text-sm outline-none focus:border-blue-500"
           >
             <option value="popular">Most Popular</option>
@@ -203,7 +236,7 @@ const UserCars = () => {
         <div className="flex flex-wrap gap-3">
           <button
             type="submit"
-            className="flex items-center gap-2 bg-blue-600 hover:bg-blue-700 px-5 py-2 rounded-xl text-sm font-semibold transition"
+            className="flex items-center gap-2 bg-sky-800 hover:bg-sky-900 px-5 py-2 rounded-xl text-sm font-semibold transition"
           >
             <Filter size={15} /> Apply Filters
           </button>
@@ -253,13 +286,15 @@ const UserCars = () => {
                       <Car size={36} />
                     </div>
                   )}
-                  <span className="absolute top-3 left-3 rounded-full bg-slate-950/80 px-2.5 py-0.5 text-xs text-blue-300">
+                  <span className="absolute top-3 left-3 rounded-full bg-slate-950/80 px-2.5 py-0.5 text-xs text-sky-700">
                     {car.category}
                   </span>
                   <button
                     onClick={() => toggleFav(car._id)}
                     className={`absolute top-3 right-3 h-8 w-8 rounded-full flex items-center justify-center ${
-                      isFav ? "bg-red-500 text-white" : "bg-slate-950/75 text-slate-300"
+                      isFav
+                        ? "bg-red-500 text-white"
+                        : "bg-slate-950/75 text-slate-300"
                     }`}
                   >
                     <Heart size={14} fill={isFav ? "currentColor" : "none"} />
@@ -276,7 +311,8 @@ const UserCars = () => {
                     </div>
                     {car.reviewCount > 0 && (
                       <span className="inline-flex items-center gap-1 text-xs text-yellow-400">
-                        <Star size={12} fill="currentColor" /> {car.averageRating}
+                        <Star size={12} fill="currentColor" />{" "}
+                        {car.averageRating}
                       </span>
                     )}
                   </div>
@@ -286,8 +322,12 @@ const UserCars = () => {
                   </p>
 
                   <div className="flex items-center gap-3 text-xs text-slate-400 mt-3">
-                    <span className="flex items-center gap-1"><Gauge size={12} /> {car.transmission}</span>
-                    <span className="flex items-center gap-1"><Fuel size={12} /> {car.fuelType}</span>
+                    <span className="flex items-center gap-1">
+                      <Gauge size={12} /> {car.transmission}
+                    </span>
+                    <span className="flex items-center gap-1">
+                      <Fuel size={12} /> {car.fuelType}
+                    </span>
                     <span>{car.seats} seats</span>
                   </div>
 
@@ -297,8 +337,12 @@ const UserCars = () => {
                     </span>
                     <button
                       disabled={!car.isAvailable}
-                      onClick={() => navigate(`/booking?carId=${car._id}`, { state: { car } })}
-                      className="bg-blue-600 hover:bg-blue-700 disabled:bg-slate-700 px-4 py-1.5 rounded-lg text-xs font-semibold transition"
+                      onClick={() =>
+                        navigate(`/booking?carId=${car._id}`, {
+                          state: { car },
+                        })
+                      }
+                      className="bg-sky-800 hover:bg-sky-900 disabled:bg-slate-700 px-4 py-1.5 rounded-lg text-xs font-semibold transition"
                     >
                       {car.isAvailable ? "Rent Now" : "Unavailable"}
                     </button>

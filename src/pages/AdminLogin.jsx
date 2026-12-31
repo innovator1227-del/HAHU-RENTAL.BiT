@@ -20,11 +20,16 @@ const AdminLogin = () => {
             Admin login for platform management.
           </h1>
           <p className="text-sm sm:text-base leading-7 text-slate-400">
-            Sign in with an authorized administrator account to manage the fleet, review bookings, monitor verified payments, and administer users.
+            Sign in with an authorized administrator account to manage the
+            fleet, review bookings, monitor verified payments, and administer
+            users.
           </p>
           <div className="pt-2 text-sm text-slate-400">
             Looking to rent a car?{" "}
-            <Link to="/user-login" className="font-medium text-blue-400 hover:text-blue-300">
+            <Link
+              to="/user-login"
+              className="font-medium text-sky-700 hover:text-sky-700"
+            >
               Sign in as a customer
             </Link>
           </div>

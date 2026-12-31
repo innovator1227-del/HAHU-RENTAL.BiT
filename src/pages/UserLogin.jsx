@@ -13,18 +13,22 @@ const UserLogin = () => {
           >
             <ArrowLeft size={16} /> Back to Home
           </Link>
-          <span className="inline-flex items-center gap-2 rounded-full bg-blue-500/10 border border-blue-500/20 px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-blue-300">
+          <span className="inline-flex items-center gap-2 rounded-full bg-blue-500/10 border border-blue-500/20 px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-sky-700">
             <Car size={14} /> Customer Access
           </span>
           <h1 className="text-3xl sm:text-5xl font-bold leading-tight">
             Welcome back! Sign in to your account.
           </h1>
           <p className="text-sm sm:text-base leading-7 text-slate-400">
-            Access your active rentals, past booking history, saved favorites, and verified payment receipts.
+            Access your active rentals, past booking history, saved favorites,
+            and verified payment receipts.
           </p>
           <div className="pt-2 text-sm text-slate-400">
             Administrator?{" "}
-            <Link to="/admin-login" className="inline-flex items-center gap-1 font-medium text-emerald-400 hover:text-emerald-300">
+            <Link
+              to="/admin-login"
+              className="inline-flex items-center gap-1 font-medium text-emerald-400 hover:text-emerald-300"
+            >
               <ShieldCheck size={14} /> Go to Admin Login
             </Link>
           </div>
@@ -42,7 +46,10 @@ const UserLogin = () => {
 
           <div className="mt-4 text-center text-sm text-slate-400">
             Don’t have an account?{" "}
-            <Link to="/register" className="font-semibold text-blue-400 hover:text-blue-300">
+            <Link
+              to="/register"
+              className="font-semibold text-sky-700 hover:text-sky-700"
+            >
               Register here
             </Link>
           </div>

@@ -64,7 +64,8 @@ const AdminUsers = () => {
         <div>
           <h1 className="text-2xl font-bold">User Management</h1>
           <p className="text-sm text-slate-400 mt-1">
-            View registered accounts, assign roles, and activate or deactivate access.
+            View registered accounts, assign roles, and activate or deactivate
+            access.
           </p>
         </div>
 
@@ -118,15 +119,21 @@ const AdminUsers = () => {
                     <tr key={u._id} className="hover:bg-slate-800/30">
                       <td className="px-4 py-3 font-medium">
                         {u.fullName}{" "}
-                        {isSelf && <span className="text-xs text-blue-400">(You)</span>}
+                        {isSelf && (
+                          <span className="text-xs text-sky-700">(You)</span>
+                        )}
                       </td>
                       <td className="px-4 py-3 text-slate-300">{u.email}</td>
-                      <td className="px-4 py-3 text-slate-400">{u.phone || "—"}</td>
+                      <td className="px-4 py-3 text-slate-400">
+                        {u.phone || "—"}
+                      </td>
                       <td className="px-4 py-3">
                         <select
                           disabled={busyId === u._id || isSelf}
                           value={u.role}
-                          onChange={(e) => handleRoleChange(u._id, e.target.value)}
+                          onChange={(e) =>
+                            handleRoleChange(u._id, e.target.value)
+                          }
                           className="bg-slate-950 border border-slate-700 rounded-lg px-2 py-1 text-xs disabled:opacity-50"
                         >
                           <option value="user">user</option>
@@ -144,7 +151,9 @@ const AdminUsers = () => {
                           {u.isActive ? "Active" : "Deactivated"}
                         </span>
                       </td>
-                      <td className="px-4 py-3 text-slate-400">{formatDate(u.createdAt)}</td>
+                      <td className="px-4 py-3 text-slate-400">
+                        {formatDate(u.createdAt)}
+                      </td>
                       <td className="px-4 py-3">
                         <button
                           disabled={busyId === u._id || isSelf}

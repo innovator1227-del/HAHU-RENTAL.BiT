@@ -2,7 +2,11 @@ import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { Loader2, CreditCard, CarFront } from "lucide-react";
 import bookingService from "../services/bookingService";
-import { formatCurrency, formatDate, getStatusBadgeClass } from "../utils/format";
+import {
+  formatCurrency,
+  formatDate,
+  getStatusBadgeClass,
+} from "../utils/format";
 
 const UserActive = () => {
   const navigate = useNavigate();
@@ -40,10 +44,12 @@ const UserActive = () => {
       ) : bookings.length === 0 ? (
         <div className="rounded-2xl border border-slate-800 bg-slate-900 p-12 text-center text-slate-400">
           <CarFront size={36} className="mx-auto mb-3 text-slate-600" />
-          <p className="text-white font-medium">No active or upcoming rentals</p>
+          <p className="text-white font-medium">
+            No active or upcoming rentals
+          </p>
           <button
             onClick={() => navigate("/cars")}
-            className="mt-4 bg-blue-600 hover:bg-blue-700 px-4 py-2 rounded-xl text-sm text-white"
+            className="mt-4 bg-sky-800 hover:bg-sky-900 px-4 py-2 rounded-xl text-sm text-white"
           >
             Browse Vehicles
           </button>
@@ -56,28 +62,44 @@ const UserActive = () => {
               className="bg-slate-900 border border-slate-800 rounded-2xl p-5 space-y-3"
             >
               <div className="flex items-center justify-between gap-2">
-                <span className="font-mono text-xs text-slate-400">{booking.bookingCode}</span>
-                <span className={`px-2.5 py-0.5 rounded-full text-xs ${getStatusBadgeClass(booking.status)}`}>
+                <span className="font-mono text-xs text-slate-400">
+                  {booking.bookingCode}
+                </span>
+                <span
+                  className={`px-2.5 py-0.5 rounded-full text-xs ${getStatusBadgeClass(booking.status)}`}
+                >
                   {booking.status}
                 </span>
               </div>
-              <h3 className="text-lg font-bold">{booking.car?.name || "Vehicle"}</h3>
+              <h3 className="text-lg font-bold">
+                {booking.car?.name || "Vehicle"}
+              </h3>
               <p className="text-sm text-slate-400">
-                {formatDate(booking.pickupDate)} → {formatDate(booking.returnDate)}
+                {formatDate(booking.pickupDate)} →{" "}
+                {formatDate(booking.returnDate)}
               </p>
               <div className="flex items-center justify-between pt-2 border-t border-slate-800">
-                <span className="font-bold text-blue-400">
-                  {formatCurrency(booking.pricing?.totalPrice, booking.pricing?.currency)}
+                <span className="font-bold text-sky-700">
+                  {formatCurrency(
+                    booking.pricing?.totalPrice,
+                    booking.pricing?.currency,
+                  )}
                 </span>
                 {booking.paymentStatus !== "Paid" ? (
                   <button
-                    onClick={() => navigate(`/checkout?bookingId=${booking._id}`, { state: { booking } })}
+                    onClick={() =>
+                      navigate(`/checkout?bookingId=${booking._id}`, {
+                        state: { booking },
+                      })
+                    }
                     className="flex items-center gap-1.5 bg-emerald-600 hover:bg-emerald-700 px-3 py-1.5 rounded-lg text-xs font-semibold"
                   >
                     <CreditCard size={14} /> Complete Payment
                   </button>
                 ) : (
-                  <span className={`px-2.5 py-0.5 rounded-full text-xs ${getStatusBadgeClass("Paid")}`}>
+                  <span
+                    className={`px-2.5 py-0.5 rounded-full text-xs ${getStatusBadgeClass("Paid")}`}
+                  >
                     Paid
                   </span>
                 )}

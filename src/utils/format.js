@@ -24,7 +24,7 @@ export function getStatusBadgeClass(status) {
     case "Success":
       return "bg-emerald-500/15 text-emerald-300 border border-emerald-500/30";
     case "Active":
-      return "bg-blue-500/15 text-blue-300 border border-blue-500/30";
+      return "bg-blue-500/15 text-sky-700 border border-blue-500/30";
     case "Completed":
       return "bg-cyan-500/15 text-cyan-300 border border-cyan-500/30";
     case "Pending":

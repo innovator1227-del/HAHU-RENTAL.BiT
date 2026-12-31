@@ -17,7 +17,11 @@ import { useCars } from "../context/CarsContext";
 import { useAuth } from "../context/AuthContext";
 import userService from "../services/userService";
 import { resolveImageUrl } from "../services/api";
-import { formatCurrency, formatDate, getStatusBadgeClass } from "../utils/format";
+import {
+  formatCurrency,
+  formatDate,
+  getStatusBadgeClass,
+} from "../utils/format";
 
 const Main = () => {
   const { cars, loading, error, fetchCars } = useCars();
@@ -104,7 +108,7 @@ const Main = () => {
         <div className="bg-slate-900 border border-slate-800 p-5 rounded-2xl">
           <div className="flex items-center justify-between text-slate-400 text-sm">
             <span>Available Cars</span>
-            <Car size={18} className="text-blue-400" />
+            <Car size={18} className="text-sky-700" />
           </div>
           <p className="text-2xl font-bold mt-2">{availableCarsCount}</p>
         </div>
@@ -115,7 +119,7 @@ const Main = () => {
             <CalendarDays size={18} className="text-emerald-400" />
           </div>
           <p className="text-2xl font-bold mt-2">
-            {activityLoading ? "—" : activity?.totalBookings ?? 0}
+            {activityLoading ? "—" : (activity?.totalBookings ?? 0)}
           </p>
         </div>
 
@@ -125,7 +129,7 @@ const Main = () => {
             <Gauge size={18} className="text-cyan-400" />
           </div>
           <p className="text-2xl font-bold mt-2">
-            {activityLoading ? "—" : activity?.activeBookings ?? 0}
+            {activityLoading ? "—" : (activity?.activeBookings ?? 0)}
           </p>
         </div>
 
@@ -147,7 +151,7 @@ const Main = () => {
             <h2 className="text-lg font-semibold">Recent Bookings</h2>
             <button
               onClick={() => navigate("/history")}
-              className="text-sm text-blue-400 hover:underline"
+              className="text-sm text-sky-700 hover:underline"
             >
               View All
             </button>
@@ -174,18 +178,26 @@ const Main = () => {
                       {booking.car?.name || "Vehicle"}
                     </td>
                     <td className="py-3 pr-4 text-slate-400">
-                      {formatDate(booking.pickupDate)} → {formatDate(booking.returnDate)}
+                      {formatDate(booking.pickupDate)} →{" "}
+                      {formatDate(booking.returnDate)}
                     </td>
                     <td className="py-3 pr-4 font-medium">
-                      {formatCurrency(booking.pricing?.totalPrice, booking.pricing?.currency)}
+                      {formatCurrency(
+                        booking.pricing?.totalPrice,
+                        booking.pricing?.currency,
+                      )}
                     </td>
                     <td className="py-3 pr-4">
-                      <span className={`px-2.5 py-0.5 rounded-full text-xs ${getStatusBadgeClass(booking.status)}`}>
+                      <span
+                        className={`px-2.5 py-0.5 rounded-full text-xs ${getStatusBadgeClass(booking.status)}`}
+                      >
                         {booking.status}
                       </span>
                     </td>
                     <td className="py-3">
-                      <span className={`px-2.5 py-0.5 rounded-full text-xs ${getStatusBadgeClass(booking.paymentStatus)}`}>
+                      <span
+                        className={`px-2.5 py-0.5 rounded-full text-xs ${getStatusBadgeClass(booking.paymentStatus)}`}
+                      >
                         {booking.paymentStatus}
                       </span>
                     </td>
@@ -234,25 +246,32 @@ const Main = () => {
               <div>
                 <h2 className="text-xl font-bold">{selectedCar.name}</h2>
                 <p className="text-sm text-slate-400">
-                  {selectedCar.brand} • {selectedCar.category} • {selectedCar.year}
+                  {selectedCar.brand} • {selectedCar.category} •{" "}
+                  {selectedCar.year}
                 </p>
               </div>
               <span className="text-emerald-400 font-bold">
-                {formatCurrency(selectedCar.pricePerDay, selectedCar.currency)}/day
+                {formatCurrency(selectedCar.pricePerDay, selectedCar.currency)}
+                /day
               </span>
             </div>
 
-            <p className="text-sm text-slate-300 mt-3 leading-6">{selectedCar.description}</p>
+            <p className="text-sm text-slate-300 mt-3 leading-6">
+              {selectedCar.description}
+            </p>
 
             <div className="grid grid-cols-2 gap-3 mt-4 text-sm text-slate-300">
               <div className="bg-slate-800/70 rounded-xl p-2.5 flex items-center gap-2">
-                <MapPin size={15} className="text-blue-400" /> {selectedCar.place}
+                <MapPin size={15} className="text-sky-700" />{" "}
+                {selectedCar.place}
               </div>
               <div className="bg-slate-800/70 rounded-xl p-2.5 flex items-center gap-2">
-                <Gauge size={15} className="text-blue-400" /> {selectedCar.transmission}
+                <Gauge size={15} className="text-sky-700" />{" "}
+                {selectedCar.transmission}
               </div>
               <div className="bg-slate-800/70 rounded-xl p-2.5 flex items-center gap-2">
-                <Fuel size={15} className="text-blue-400" /> {selectedCar.fuelType}
+                <Fuel size={15} className="text-sky-700" />{" "}
+                {selectedCar.fuelType}
               </div>
               <div className="bg-slate-800/70 rounded-xl p-2.5">
                 {selectedCar.seats} Seats
@@ -276,11 +295,15 @@ const Main = () => {
               disabled={!selectedCar.isAvailable}
               onClick={() => {
                 setSelectedCar(null);
-                navigate(`/booking?carId=${selectedCar._id}`, { state: { car: selectedCar } });
+                navigate(`/booking?carId=${selectedCar._id}`, {
+                  state: { car: selectedCar },
+                });
               }}
-              className="mt-5 w-full bg-blue-600 hover:bg-blue-700 disabled:bg-slate-700 py-3 rounded-xl font-semibold transition"
+              className="mt-5 w-full bg-sky-800 hover:bg-sky-900 disabled:bg-slate-700 py-3 rounded-xl font-semibold transition"
             >
-              {selectedCar.isAvailable ? "Book This Vehicle" : "Currently Unavailable"}
+              {selectedCar.isAvailable
+                ? "Book This Vehicle"
+                : "Currently Unavailable"}
             </button>
           </div>
         </div>
@@ -292,7 +315,7 @@ const Main = () => {
           <h2 className="text-lg font-semibold">Featured Fleet</h2>
           <button
             onClick={() => navigate("/cars")}
-            className="text-sm text-blue-400 hover:underline"
+            className="text-sm text-sky-700 hover:underline"
           >
             Browse & Filter All
           </button>
@@ -334,7 +357,9 @@ const Main = () => {
                     <button
                       type="button"
                       onClick={() => handleToggleFavorite(car._id)}
-                      aria-label={isFav ? "Remove from favorites" : "Add to favorites"}
+                      aria-label={
+                        isFav ? "Remove from favorites" : "Add to favorites"
+                      }
                       className={`absolute top-3 right-3 h-8 w-8 rounded-full flex items-center justify-center backdrop-blur transition ${
                         isFav
                           ? "bg-red-500/90 text-white"
@@ -355,7 +380,8 @@ const Main = () => {
                       </div>
                       {car.reviewCount > 0 && (
                         <span className="inline-flex items-center gap-1 text-xs text-yellow-400">
-                          <Star size={12} fill="currentColor" /> {car.averageRating}
+                          <Star size={12} fill="currentColor" />{" "}
+                          {car.averageRating}
                         </span>
                       )}
                     </div>
@@ -371,9 +397,11 @@ const Main = () => {
                       <button
                         disabled={!car.isAvailable}
                         onClick={() =>
-                          navigate(`/booking?carId=${car._id}`, { state: { car } })
+                          navigate(`/booking?carId=${car._id}`, {
+                            state: { car },
+                          })
                         }
-                        className="bg-blue-600 hover:bg-blue-700 disabled:bg-slate-700 px-4 py-1.5 rounded-lg text-xs font-semibold transition"
+                        className="bg-sky-800 hover:bg-sky-900 disabled:bg-slate-700 px-4 py-1.5 rounded-lg text-xs font-semibold transition"
                       >
                         {car.isAvailable ? "Rent Now" : "Unavailable"}
                       </button>

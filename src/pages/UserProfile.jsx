@@ -53,13 +53,15 @@ const UserProfile = () => {
 
       <div className="bg-slate-900 border border-slate-800 rounded-2xl p-6">
         <div className="flex items-center gap-4 mb-6 pb-6 border-b border-slate-800">
-          <div className="h-14 w-14 rounded-2xl bg-blue-600/20 text-blue-400 flex items-center justify-center">
+          <div className="h-14 w-14 rounded-2xl bg-sky-800/20 text-sky-700 flex items-center justify-center">
             <User size={28} />
           </div>
           <div>
-            <h2 className="text-lg font-semibold">{user?.fullName || "Customer"}</h2>
+            <h2 className="text-lg font-semibold">
+              {user?.fullName || "Customer"}
+            </h2>
             <p className="text-sm text-slate-400">{user?.email}</p>
-            <span className="inline-block mt-1 rounded-full bg-slate-800 px-2.5 py-0.5 text-xs uppercase text-blue-300">
+            <span className="inline-block mt-1 rounded-full bg-slate-800 px-2.5 py-0.5 text-xs uppercase text-sky-700">
               {user?.role}
             </span>
           </div>
@@ -82,7 +84,9 @@ const UserProfile = () => {
             <input
               type="text"
               value={form.fullName}
-              onChange={(e) => setForm((p) => ({ ...p, fullName: e.target.value }))}
+              onChange={(e) =>
+                setForm((p) => ({ ...p, fullName: e.target.value }))
+              }
               required
               className="mt-1.5 w-full rounded-xl border border-slate-700 bg-slate-950 px-4 py-2.5 text-white outline-none focus:border-blue-500"
             />
@@ -93,7 +97,9 @@ const UserProfile = () => {
             <input
               type="tel"
               value={form.phone}
-              onChange={(e) => setForm((p) => ({ ...p, phone: e.target.value }))}
+              onChange={(e) =>
+                setForm((p) => ({ ...p, phone: e.target.value }))
+              }
               placeholder="+251 9XX XXX XXX"
               className="mt-1.5 w-full rounded-xl border border-slate-700 bg-slate-950 px-4 py-2.5 text-white outline-none focus:border-blue-500"
             />
@@ -104,18 +110,24 @@ const UserProfile = () => {
             <input
               type="text"
               value={form.address}
-              onChange={(e) => setForm((p) => ({ ...p, address: e.target.value }))}
+              onChange={(e) =>
+                setForm((p) => ({ ...p, address: e.target.value }))
+              }
               placeholder="City, Sub-city"
               className="mt-1.5 w-full rounded-xl border border-slate-700 bg-slate-950 px-4 py-2.5 text-white outline-none focus:border-blue-500"
             />
           </label>
 
           <label className="block">
-            <span className="text-sm text-slate-300">Driver License Number</span>
+            <span className="text-sm text-slate-300">
+              Driver License Number
+            </span>
             <input
               type="text"
               value={form.driverLicenseNumber}
-              onChange={(e) => setForm((p) => ({ ...p, driverLicenseNumber: e.target.value }))}
+              onChange={(e) =>
+                setForm((p) => ({ ...p, driverLicenseNumber: e.target.value }))
+              }
               placeholder="License ID"
               className="mt-1.5 w-full rounded-xl border border-slate-700 bg-slate-950 px-4 py-2.5 text-white outline-none focus:border-blue-500"
             />
@@ -124,7 +136,7 @@ const UserProfile = () => {
           <button
             type="submit"
             disabled={saving}
-            className="flex items-center gap-2 bg-blue-600 hover:bg-blue-700 disabled:opacity-60 px-6 py-2.5 rounded-xl font-semibold text-sm transition"
+            className="flex items-center gap-2 bg-sky-800 hover:bg-sky-900 disabled:opacity-60 px-6 py-2.5 rounded-xl font-semibold text-sm transition"
           >
             {saving && <Loader2 size={15} className="animate-spin" />}
             Save Changes

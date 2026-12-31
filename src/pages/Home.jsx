@@ -153,7 +153,7 @@ const Home = () => {
               <div key={slide.id}>
                 <div className="grid grid-cols-1 md:grid-cols-2 items-center gap-8 pb-6">
                   <div className="space-y-6 text-center md:text-left">
-                    <p className="inline-flex items-center gap-2 rounded-full border border-blue-500/30 bg-blue-500/10 px-4 py-1 text-xs font-semibold uppercase tracking-widest text-blue-400">
+                    <p className="inline-flex items-center gap-2 rounded-full border border-blue-500/30 bg-blue-500/10 px-4 py-1 text-xs font-semibold uppercase tracking-widest text-sky-700">
                       Trusted Car Rental Platform
                     </p>
 
@@ -182,7 +182,7 @@ const Home = () => {
                     <div className="flex flex-wrap justify-center md:justify-start gap-4">
                       <Link
                         to="/login"
-                        className="inline-flex items-center gap-2 bg-blue-600 text-white px-6 py-3 rounded-xl font-semibold hover:bg-blue-700 transition"
+                        className="inline-flex items-center gap-2 bg-sky-800 text-white px-6 py-3 rounded-xl font-semibold hover:bg-sky-900 transition"
                       >
                         Book Your Ride <ArrowRight size={16} />
                       </Link>
@@ -210,7 +210,7 @@ const Home = () => {
           {/* DYNAMIC LIVE STATS */}
           <div className="mt-8 grid grid-cols-2 lg:grid-cols-4 gap-4">
             <div className="rounded-2xl border border-slate-800 bg-slate-900/80 p-4 flex items-center gap-3">
-              <div className="h-10 w-10 rounded-xl bg-blue-600/20 text-blue-400 flex items-center justify-center shrink-0">
+              <div className="h-10 w-10 rounded-xl bg-sky-800/20 text-sky-700 flex items-center justify-center shrink-0">
                 <Car size={20} />
               </div>
               <div>
@@ -246,7 +246,7 @@ const Home = () => {
             </div>
 
             <div className="rounded-2xl border border-slate-800 bg-slate-900/80 p-4 flex items-center gap-3">
-              <div className="h-10 w-10 rounded-xl bg-purple-600/20 text-purple-400 flex items-center justify-center shrink-0">
+              <div className="h-10 w-10 rounded-xl bg-sky-800/20 text-purple-400 flex items-center justify-center shrink-0">
                 <CalendarDays size={20} />
               </div>
               <div>
@@ -311,7 +311,7 @@ const Home = () => {
 
           <button
             type="submit"
-            className="flex items-center justify-center gap-2 bg-blue-600 text-white rounded-xl px-6 py-3 font-semibold text-sm hover:bg-blue-700 transition"
+            className="flex items-center justify-center gap-2 bg-sky-800 text-white rounded-xl px-6 py-3 font-semibold text-sm hover:bg-sky-900 transition"
           >
             <Search size={16} /> Search Cars
           </button>
@@ -348,7 +348,7 @@ const Home = () => {
                 <p className="text-xs text-slate-400 mt-1">
                   {cat.count} vehicles
                 </p>
-                <p className="text-xs text-blue-400 mt-2">
+                <p className="text-xs text-sky-700 mt-2">
                   From {formatCurrency(cat.minPrice, currency)}/day
                 </p>
               </Link>
@@ -372,7 +372,7 @@ const Home = () => {
           </div>
           <Link
             to="/login"
-            className="text-sm font-medium text-blue-400 hover:text-blue-300 inline-flex items-center gap-1"
+            className="text-sm font-medium text-sky-700 hover:text-sky-700 inline-flex items-center gap-1"
           >
             View all cars <ArrowRight size={15} />
           </Link>
@@ -410,7 +410,7 @@ const Home = () => {
                       <Car size={40} />
                     </div>
                   )}
-                  <span className="absolute top-3 left-3 rounded-full bg-slate-950/80 backdrop-blur px-3 py-1 text-xs font-medium text-blue-300 border border-white/10">
+                  <span className="absolute top-3 left-3 rounded-full bg-slate-950/80 backdrop-blur px-3 py-1 text-xs font-medium text-sky-700 border border-white/10">
                     {car.category}
                   </span>
                   {car.isFeatured && (
@@ -454,7 +454,7 @@ const Home = () => {
 
                   <div className="mt-5 pt-4 border-t border-slate-800 flex items-center justify-between">
                     <div>
-                      <p className="text-blue-400 font-bold text-lg">
+                      <p className="text-sky-700 font-bold text-lg">
                         {formatCurrency(
                           car.pricePerDay,
                           car.currency || currency,
@@ -464,7 +464,7 @@ const Home = () => {
                     </div>
                     <Link
                       to="/login"
-                      className="rounded-xl bg-blue-600 hover:bg-blue-700 px-4 py-2 text-sm font-semibold transition"
+                      className="rounded-xl bg-sky-800 hover:bg-sky-900 px-4 py-2 text-sm font-semibold transition"
                     >
                       Book Now
                     </Link>
@@ -509,7 +509,7 @@ const Home = () => {
                 key={service.title}
                 className="bg-slate-900 border border-slate-800 rounded-2xl p-6 hover:border-blue-500/30 transition"
               >
-                <div className="h-11 w-11 rounded-xl bg-blue-600/20 text-blue-400 flex items-center justify-center mb-4">
+                <div className="h-11 w-11 rounded-xl bg-sky-800/20 text-sky-700 flex items-center justify-center mb-4">
                   <Icon size={22} />
                 </div>
                 <h3 className="text-lg font-semibold text-white mb-2">

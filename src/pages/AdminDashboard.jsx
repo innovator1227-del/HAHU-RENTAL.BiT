@@ -13,7 +13,11 @@ import {
   RefreshCw,
 } from "lucide-react";
 import adminService from "../services/adminService";
-import { formatCurrency, formatDate, getStatusBadgeClass } from "../utils/format";
+import {
+  formatCurrency,
+  formatDate,
+  getStatusBadgeClass,
+} from "../utils/format";
 
 const AdminDashboard = () => {
   const [overview, setOverview] = useState(null);
@@ -51,12 +55,42 @@ const AdminDashboard = () => {
   const currency = stats.currency || "ETB";
 
   const cards = [
-    { label: "Registered Users", value: stats.totalUsers ?? 0, icon: Users, color: "text-blue-400" },
-    { label: "Total Vehicles", value: stats.totalCars ?? 0, icon: Car, color: "text-cyan-400" },
-    { label: "Available Vehicles", value: stats.availableCars ?? 0, icon: Car, color: "text-emerald-400" },
-    { label: "Total Bookings", value: stats.totalBookings ?? 0, icon: BookOpen, color: "text-indigo-400" },
-    { label: "Pending Bookings", value: stats.pendingBookings ?? 0, icon: Clock, color: "text-amber-400" },
-    { label: "Completed Bookings", value: stats.completedBookings ?? 0, icon: CheckCircle2, color: "text-teal-400" },
+    {
+      label: "Registered Users",
+      value: stats.totalUsers ?? 0,
+      icon: Users,
+      color: "text-sky-700",
+    },
+    {
+      label: "Total Vehicles",
+      value: stats.totalCars ?? 0,
+      icon: Car,
+      color: "text-cyan-400",
+    },
+    {
+      label: "Available Vehicles",
+      value: stats.availableCars ?? 0,
+      icon: Car,
+      color: "text-emerald-400",
+    },
+    {
+      label: "Total Bookings",
+      value: stats.totalBookings ?? 0,
+      icon: BookOpen,
+      color: "text-indigo-400",
+    },
+    {
+      label: "Pending Bookings",
+      value: stats.pendingBookings ?? 0,
+      icon: Clock,
+      color: "text-amber-400",
+    },
+    {
+      label: "Completed Bookings",
+      value: stats.completedBookings ?? 0,
+      icon: CheckCircle2,
+      color: "text-teal-400",
+    },
     {
       label: "Verified Revenue",
       value: formatCurrency(stats.totalRevenue || 0, currency),
@@ -96,8 +130,9 @@ const AdminDashboard = () => {
 
       {overview?.paymentGateway && !overview.paymentGateway.chapaConfigured && (
         <div className="rounded-xl border border-amber-500/30 bg-amber-500/10 p-4 text-xs text-amber-200">
-          <strong>Payment Gateway Notice:</strong> Chapa API keys are not configured yet in{" "}
-          <code>backend/.env</code>. Revenue metrics strictly reflect server-verified payments only.
+          <strong>Payment Gateway Notice:</strong> Chapa API keys are not
+          configured yet in <code>backend/.env</code>. Revenue metrics strictly
+          reflect server-verified payments only.
         </div>
       )}
 
@@ -128,9 +163,11 @@ const AdminDashboard = () => {
         >
           <div>
             <p className="font-semibold">Manage Fleet</p>
-            <p className="text-xs text-slate-400">Add, edit, or upload vehicle images</p>
+            <p className="text-xs text-slate-400">
+              Add, edit, or upload vehicle images
+            </p>
           </div>
-          <ArrowRight size={18} className="text-blue-400" />
+          <ArrowRight size={18} className="text-sky-700" />
         </Link>
         <Link
           to="/admin/bookings"
@@ -138,9 +175,11 @@ const AdminDashboard = () => {
         >
           <div>
             <p className="font-semibold">Manage Bookings</p>
-            <p className="text-xs text-slate-400">Confirm, activate, complete, or cancel</p>
+            <p className="text-xs text-slate-400">
+              Confirm, activate, complete, or cancel
+            </p>
           </div>
-          <ArrowRight size={18} className="text-blue-400" />
+          <ArrowRight size={18} className="text-sky-700" />
         </Link>
         <Link
           to="/admin/users"
@@ -148,9 +187,11 @@ const AdminDashboard = () => {
         >
           <div>
             <p className="font-semibold">Manage Users</p>
-            <p className="text-xs text-slate-400">Update roles and account status</p>
+            <p className="text-xs text-slate-400">
+              Update roles and account status
+            </p>
           </div>
-          <ArrowRight size={18} className="text-blue-400" />
+          <ArrowRight size={18} className="text-sky-700" />
         </Link>
       </div>
 
@@ -159,12 +200,17 @@ const AdminDashboard = () => {
         <div className="bg-slate-900 border border-slate-800 rounded-2xl p-5">
           <div className="flex items-center justify-between mb-4">
             <h2 className="text-lg font-semibold">Recent Bookings</h2>
-            <Link to="/admin/bookings" className="text-xs text-blue-400 hover:underline">
+            <Link
+              to="/admin/bookings"
+              className="text-xs text-sky-700 hover:underline"
+            >
               View All
             </Link>
           </div>
           {recentBookings.length === 0 ? (
-            <p className="text-sm text-slate-400 py-6 text-center">No bookings yet.</p>
+            <p className="text-sm text-slate-400 py-6 text-center">
+              No bookings yet.
+            </p>
           ) : (
             <div className="space-y-3">
               {recentBookings.map((booking) => (
@@ -181,14 +227,20 @@ const AdminDashboard = () => {
                     </p>
                     <p className="text-xs text-slate-400 truncate">
                       {booking.user?.fullName || booking.user?.email} •{" "}
-                      {formatDate(booking.pickupDate)} → {formatDate(booking.returnDate)}
+                      {formatDate(booking.pickupDate)} →{" "}
+                      {formatDate(booking.returnDate)}
                     </p>
                   </div>
                   <div className="text-right shrink-0">
-                    <p className="text-xs font-semibold text-blue-400">
-                      {formatCurrency(booking.pricing?.totalPrice, booking.pricing?.currency)}
+                    <p className="text-xs font-semibold text-sky-700">
+                      {formatCurrency(
+                        booking.pricing?.totalPrice,
+                        booking.pricing?.currency,
+                      )}
                     </p>
-                    <span className={`inline-block mt-1 px-2 py-0.5 rounded-full text-[11px] ${getStatusBadgeClass(booking.status)}`}>
+                    <span
+                      className={`inline-block mt-1 px-2 py-0.5 rounded-full text-[11px] ${getStatusBadgeClass(booking.status)}`}
+                    >
                       {booking.status}
                     </span>
                   </div>
@@ -201,12 +253,17 @@ const AdminDashboard = () => {
         <div className="bg-slate-900 border border-slate-800 rounded-2xl p-5">
           <div className="flex items-center justify-between mb-4">
             <h2 className="text-lg font-semibold">Recent Payments</h2>
-            <Link to="/admin/reports" className="text-xs text-blue-400 hover:underline">
+            <Link
+              to="/admin/reports"
+              className="text-xs text-sky-700 hover:underline"
+            >
               View Reports
             </Link>
           </div>
           {recentPayments.length === 0 ? (
-            <p className="text-sm text-slate-400 py-6 text-center">No payments recorded yet.</p>
+            <p className="text-sm text-slate-400 py-6 text-center">
+              No payments recorded yet.
+            </p>
           ) : (
             <div className="space-y-3">
               {recentPayments.map((payment) => (
@@ -215,7 +272,9 @@ const AdminDashboard = () => {
                   className="rounded-xl bg-slate-950/70 border border-slate-800 p-3.5 flex items-center justify-between gap-3"
                 >
                   <div className="min-w-0">
-                    <p className="font-mono text-xs text-slate-200 truncate">{payment.txRef}</p>
+                    <p className="font-mono text-xs text-slate-200 truncate">
+                      {payment.txRef}
+                    </p>
                     <p className="text-xs text-slate-400 truncate">
                       {payment.user?.fullName || payment.user?.email} •{" "}
                       {payment.booking?.bookingCode || "—"}
@@ -225,7 +284,9 @@ const AdminDashboard = () => {
                     <p className="text-xs font-semibold text-emerald-400">
                       {formatCurrency(payment.amount, payment.currency)}
                     </p>
-                    <span className={`inline-block mt-1 px-2 py-0.5 rounded-full text-[11px] ${getStatusBadgeClass(payment.status)}`}>
+                    <span
+                      className={`inline-block mt-1 px-2 py-0.5 rounded-full text-[11px] ${getStatusBadgeClass(payment.status)}`}
+                    >
                       {payment.status}
                     </span>
                   </div>

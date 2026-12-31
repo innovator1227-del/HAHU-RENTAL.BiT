@@ -17,14 +17,16 @@ const Register = () => {
             <ArrowLeft size={16} /> Back to Home
           </Link>
           <div>
-            <span className="inline-flex rounded-full bg-blue-500/10 border border-blue-500/20 px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-blue-300">
+            <span className="inline-flex rounded-full bg-blue-500/10 border border-blue-500/20 px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-sky-700">
               Join HAHU Rentals
             </span>
             <h1 className="mt-4 text-3xl sm:text-5xl font-bold leading-tight">
               Start renting reliable vehicles in minutes.
             </h1>
             <p className="mt-4 text-sm sm:text-base text-slate-400 leading-7">
-              Create your customer account to check real-time vehicle availability, manage bookings, and complete verified Chapa payments.
+              Create your customer account to check real-time vehicle
+              availability, manage bookings, and complete verified Chapa
+              payments.
             </p>
           </div>
           <ul className="space-y-3 text-sm text-slate-300">
@@ -56,7 +58,10 @@ const Register = () => {
 
           <div className="mt-4 text-center text-sm text-slate-400">
             Already have an account?{" "}
-            <Link to="/user-login" className="font-semibold text-blue-400 hover:text-blue-300">
+            <Link
+              to="/user-login"
+              className="font-semibold text-sky-700 hover:text-sky-700"
+            >
               Sign in here
             </Link>
           </div>
