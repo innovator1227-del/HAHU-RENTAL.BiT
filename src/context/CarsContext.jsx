@@ -1,88 +1,99 @@
-import { createContext, useContext, useState, useEffect } from "react";
+import { createContext, useContext, useState, useEffect, useCallback } from "react";
+import carService from "../services/carService";
+import adminService from "../services/adminService";
 
 const CarsContext = createContext();
 
 export const useCars = () => useContext(CarsContext);
 
 export const CarsProvider = ({ children }) => {
-    const [cars, setCars] = useState([]);
-    const [rentals, setRentals] = useState([]);
+  const [cars, setCars] = useState([]);
+  const [filtersMeta, setFiltersMeta] = useState({
+    brands: [],
+    categories: [],
+    places: [],
+  });
+  const [publicSettings, setPublicSettings] = useState({
+    defaultCurrency: "ETB",
+    addonPrices: { gps: 150, insurance: 350, childSeat: 100 },
+    cancellationPolicyHours: 24,
+  });
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
 
-    useEffect(() => {
-        const storedCars = localStorage.getItem("cars");
-        if (storedCars) {
-            setCars(JSON.parse(storedCars));
-        } else {
-            // Default cars
-            const defaultCars = [
-                {
-                    id: 1,
-                    name: "Toyota Corolla",
-                    description: "Reliable sedan for city driving.",
-                    place: "Bahirdar",
-                    price: 50,
-                    image: "https://via.placeholder.com/400x200?text=Toyota+Corolla"
-                },
-                {
-                    id: 2,
-                    name: "Honda Civic",
-                    description: "Comfortable and fuel-efficient.",
-                    place: "Addis Ababa",
-                    price: 60,
-                    image: "https://via.placeholder.com/400x200?text=Honda+Civic"
-                }
-            ];
-            setCars(defaultCars);
-            localStorage.setItem("cars", JSON.stringify(defaultCars));
-        }
+  const fetchCars = useCallback(async (params = {}) => {
+    setLoading(true);
+    setError("");
+    try {
+      const { cars: fetchedCars, meta } = await carService.listCars({
+        limit: 50,
+        ...params,
+      });
+      setCars(fetchedCars || []);
+      return { cars: fetchedCars || [], meta };
+    } catch (err) {
+      setError(err.message || "Failed to load vehicles.");
+      return { cars: [], meta: null };
+    } finally {
+      setLoading(false);
+    }
+  }, []);
 
-        const storedRentals = localStorage.getItem("rentals");
-        if (storedRentals) {
-            setRentals(JSON.parse(storedRentals));
-        }
-    }, []);
+  const fetchMetadata = useCallback(async () => {
+    try {
+      const [meta, settings] = await Promise.all([
+        carService.getFilters(),
+        adminService.getPublicSettings(),
+      ]);
+      if (meta) setFiltersMeta(meta);
+      if (settings) setPublicSettings(settings);
+    } catch {
+      // Keep graceful defaults if backend is temporarily unreachable
+    }
+  }, []);
 
-    const addCar = (car) => {
-        const newCar = { ...car, id: Date.now() };
-        const updatedCars = [...cars, newCar];
-        setCars(updatedCars);
-        localStorage.setItem("cars", JSON.stringify(updatedCars));
-    };
+  useEffect(() => {
+    fetchCars();
+    fetchMetadata();
+  }, [fetchCars, fetchMetadata]);
 
-    const editCar = (id, updatedCar) => {
-        const updatedCars = cars.map(car => car.id === id ? { ...car, ...updatedCar } : car);
-        setCars(updatedCars);
-        localStorage.setItem("cars", JSON.stringify(updatedCars));
-    };
+  const addCar = async (payload) => {
+    const created = await carService.createCar(payload);
+    setCars((prev) => [created, ...prev]);
+    fetchMetadata();
+    return created;
+  };
 
-    const deleteCar = (id) => {
-        const updatedCars = cars.filter(car => car.id !== id);
-        setCars(updatedCars);
-        localStorage.setItem("cars", JSON.stringify(updatedCars));
-    };
+  const editCar = async (id, payload) => {
+    const updated = await carService.updateCar(id, payload);
+    setCars((prev) => prev.map((c) => (c._id === id ? updated : c)));
+    fetchMetadata();
+    return updated;
+  };
 
-    const addRental = (rental) => {
-        const newRental = { ...rental, id: Date.now(), status: "active" };
-        const updatedRentals = [...rentals, newRental];
-        setRentals(updatedRentals);
-        localStorage.setItem("rentals", JSON.stringify(updatedRentals));
-    };
+  const deleteCar = async (id, permanent = false) => {
+    const result = await carService.deleteCar(id, permanent);
+    setCars((prev) => prev.filter((c) => c._id !== id));
+    fetchMetadata();
+    return result;
+  };
 
-    const updateRentalStatus = (id, status) => {
-        const updatedRentals = rentals.map(rental => rental.id === id ? { ...rental, status } : rental);
-        setRentals(updatedRentals);
-        localStorage.setItem("rentals", JSON.stringify(updatedRentals));
-    };
-
-    const deleteRental = (id) => {
-        const updatedRentals = rentals.filter(rental => rental.id !== id);
-        setRentals(updatedRentals);
-        localStorage.setItem("rentals", JSON.stringify(updatedRentals));
-    };
-
-    return (
-        <CarsContext.Provider value={{ cars, addCar, editCar, deleteCar, rentals, addRental, updateRentalStatus, deleteRental }}>
-            {children}
-        </CarsContext.Provider>
-    );
+  return (
+    <CarsContext.Provider
+      value={{
+        cars,
+        filtersMeta,
+        publicSettings,
+        loading,
+        error,
+        fetchCars,
+        fetchMetadata,
+        addCar,
+        editCar,
+        deleteCar,
+      }}
+    >
+      {children}
+    </CarsContext.Provider>
+  );
 };

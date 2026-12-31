@@ -1,44 +1,55 @@
 import AuthForm from "../components/AuthForm";
-import { Link, Navigate } from "react-router-dom";
-import { useAuth } from "../context/AuthContext";
+import { Link } from "react-router-dom";
+import { ArrowLeft, Car, ShieldCheck } from "lucide-react";
 
 const UserLogin = () => {
-    const { user, isAdmin } = useAuth();
-
-    if (user) {
-        return <Navigate to={isAdmin() ? "/admin" : "/main"} replace />;
-    }
-
-    return (
-        <div
-            className="min-h-screen bg-black bg-[radial-gradient(circle_at_top,_rgba(56,189,248,0.18),transparent_25%),radial-gradient(circle_at_bottom_right,_rgba(168,85,247,0.18),transparent_20%), #020617] px-2 py-10">
-
-            <div className="mx-auto flex max-w-5xl flex-col gap-8 rounded-4xl bg-slate-950/95 p-3 shadow-2xl shadow-slate-950/50 ring-1 ring-white/10 sm:p-10">
-                <div className="space-y-3 text-center sm:text-left">
-                    <span className="inline-flex rounded-full bg-indigo-500/10 px-4 py-2 text-sm text-indigo-200">User access</span>
-                    <h1 className="text-4xl font-semibold text-white">Welcome back! Sign in to your account.</h1>
-                    <p className="max-w-2xl text-sm leading-7 text-slate-400">Use your account to explore cars, review offers, and complete secure rentals.</p>
-                </div>
-
-                <div className="rounded-4xl border border-white/10 bg-slate-900/95 p-6 shadow-xl shadow-slate-950/40">
-                    <AuthForm
-                        title="User Login"
-                        description="Sign in as a user to browse the app and access user content."
-                        submitLabel="Sign in as User"
-                        role="user"
-                        onSuccessNavigate="/main"
-                    />
-
-                    <div className="mt-5 text-center text-sm text-slate-400">
-                        Don’t have an account?{' '}
-                        <Link to="/register" className="font-medium text-white hover:text-blue-300">
-                            Register here
-                        </Link>
-                    </div>
-                </div>
-            </div>
+  return (
+    <div className="min-h-screen bg-slate-950 bg-[radial-gradient(circle_at_top,_rgba(56,189,248,0.18),transparent_30%),radial-gradient(circle_at_bottom_right,_rgba(59,130,246,0.16),transparent_25%)] flex items-center justify-center px-4 py-10">
+      <div className="w-full max-w-5xl grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+        <div className="space-y-5 text-white px-2">
+          <Link
+            to="/"
+            className="inline-flex items-center gap-1.5 text-sm text-slate-400 hover:text-white transition"
+          >
+            <ArrowLeft size={16} /> Back to Home
+          </Link>
+          <span className="inline-flex items-center gap-2 rounded-full bg-blue-500/10 border border-blue-500/20 px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-blue-300">
+            <Car size={14} /> Customer Access
+          </span>
+          <h1 className="text-3xl sm:text-5xl font-bold leading-tight">
+            Welcome back! Sign in to your account.
+          </h1>
+          <p className="text-sm sm:text-base leading-7 text-slate-400">
+            Access your active rentals, past booking history, saved favorites, and verified payment receipts.
+          </p>
+          <div className="pt-2 text-sm text-slate-400">
+            Administrator?{" "}
+            <Link to="/admin-login" className="inline-flex items-center gap-1 font-medium text-emerald-400 hover:text-emerald-300">
+              <ShieldCheck size={14} /> Go to Admin Login
+            </Link>
+          </div>
         </div>
-    );
+
+        <div>
+          <AuthForm
+            title="User Login"
+            description="Sign in with your customer email and password."
+            submitLabel="Sign in as User"
+            mode="login"
+            role="user"
+            onSuccessNavigate="/main"
+          />
+
+          <div className="mt-4 text-center text-sm text-slate-400">
+            Don’t have an account?{" "}
+            <Link to="/register" className="font-semibold text-blue-400 hover:text-blue-300">
+              Register here
+            </Link>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
 };
 
 export default UserLogin;

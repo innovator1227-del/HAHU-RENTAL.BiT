@@ -67,6 +67,7 @@ const App = () => {
               <Route path="/profile" element={<UserProfile />} />
               <Route path="/settings" element={<UserSettings />} />
               <Route path="/checkout" element={<Checkout />} />
+              <Route path="/checkout/callback" element={<Checkout />} />
             </Route>
           </Route>
 

@@ -1,200 +1,242 @@
-import React, { useState } from "react";
-import { useCars } from "../context/CarsContext";
-import { Plus, Edit, Trash2, Upload, Calendar, User, Car } from "lucide-react";
+import { useState, useEffect, useCallback } from "react";
+import { Link } from "react-router-dom";
+import {
+  Users,
+  Car,
+  BookOpen,
+  Clock,
+  CheckCircle2,
+  CreditCard,
+  Loader2,
+  AlertCircle,
+  ArrowRight,
+  RefreshCw,
+} from "lucide-react";
+import adminService from "../services/adminService";
+import { formatCurrency, formatDate, getStatusBadgeClass } from "../utils/format";
 
 const AdminDashboard = () => {
-    const { cars, addCar, editCar, deleteCar, rentals, updateRentalStatus, deleteRental } = useCars();
-    const [form, setForm] = useState({ name: "", description: "", place: "", price: "", image: "" });
-    const [editingId, setEditingId] = useState(null);
-    const [imageFile, setImageFile] = useState(null);
+  const [overview, setOverview] = useState(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
 
-    const handleSubmit = (e) => {
-        e.preventDefault();
-        if (editingId) {
-            editCar(editingId, form);
-            setEditingId(null);
-        } else {
-            addCar(form);
-        }
-        setForm({ name: "", description: "", place: "", price: "", image: "" });
-        setImageFile(null);
-    };
+  const loadOverview = useCallback(async () => {
+    setLoading(true);
+    setError("");
+    try {
+      const data = await adminService.getDashboard();
+      setOverview(data);
+    } catch (err) {
+      setError(err.message || "Failed to load dashboard statistics.");
+    } finally {
+      setLoading(false);
+    }
+  }, []);
 
-    const handleEdit = (car) => {
-        setForm(car);
-        setEditingId(car.id);
-    };
+  useEffect(() => {
+    loadOverview();
+  }, [loadOverview]);
 
-    const handleImageUpload = (e) => {
-        const file = e.target.files[0];
-        if (file) {
-            const reader = new FileReader();
-            reader.onload = () => {
-                setForm({ ...form, image: reader.result });
-            };
-            reader.readAsDataURL(file);
-        }
-    };
-
+  if (loading) {
     return (
-        <div className="text-white p-4">
-            <h1 className="text-2xl font-bold mb-6">Admin Dashboard - Car Management CRUD Feature</h1>
-
-            {/* Add/Edit Form */}
-            <div className="bg-slate-900 p-6 rounded-xl mb-6">
-                <h2 className="text-xl font-semibold mb-4">{editingId ? "Edit Car" : "Add New Car"}</h2>
-                <form onSubmit={handleSubmit} className="space-y-4">
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                        <input
-                            type="text"
-                            placeholder="Car Name"
-                            value={form.name}
-                            onChange={(e) => setForm({ ...form, name: e.target.value })}
-                            className="bg-slate-800 p-3 rounded-md outline-none"
-                            required
-                        />
-                        <input
-                            type="text"
-                            placeholder="Place"
-                            value={form.place}
-                            onChange={(e) => setForm({ ...form, place: e.target.value })}
-                            className="bg-slate-800 p-3 rounded-md outline-none"
-                            required
-                        />
-                        <input
-                            type="number"
-                            placeholder="Price per day"
-                            value={form.price}
-                            onChange={(e) => setForm({ ...form, price: e.target.value })}
-                            className="bg-slate-800 p-3 rounded-md outline-none"
-                            required
-                        />
-                        <div className="flex items-center gap-2">
-                            <input
-                                type="file"
-                                accept="image/*"
-                                onChange={handleImageUpload}
-                                className="hidden"
-                                id="imageUpload"
-                            />
-                            <label htmlFor="imageUpload" className="bg-slate-800 p-3 rounded-md cursor-pointer flex items-center gap-2">
-                                <Upload size={16} />
-                                Upload Image
-                            </label>
-                            {form.image && <span className="text-sm text-green-400">Image selected</span>}
-                        </div>
-                    </div>
-                    <textarea
-                        placeholder="Description"
-                        value={form.description}
-                        onChange={(e) => setForm({ ...form, description: e.target.value })}
-                        className="bg-slate-800 p-3 rounded-md outline-none w-full"
-                        rows="3"
-                        required
-                    />
-                    <button type="submit" className="bg-blue-600 hover:bg-blue-700 px-6 py-2 rounded-md transition">
-                        {editingId ? "Update Car" : "Add Car"}
-                    </button>
-                    {editingId && (
-                        <button
-                            type="button"
-                            onClick={() => { setEditingId(null); setForm({ name: "", description: "", place: "", price: "", image: "" }); }}
-                            className="ml-4 bg-gray-600 hover:bg-gray-700 px-6 py-2 rounded-md transition"
-                        >
-                            Cancel
-                        </button>
-                    )}
-                </form>
-            </div>
-
-            {/* Cars List */}
-            <div className="bg-slate-900 p-6 rounded-xl">
-                <h2 className="text-xl font-semibold mb-4">Cars List</h2>
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                    {cars.map(car => (
-                        <div key={car.id} className="bg-slate-800 p-8 rounded-lg">
-                            <img
-                                src={car.image}
-                                alt={car.name}
-                                className="w-full h-40 object-contain bg-slate-700 rounded mb-3"
-                            />
-                            <h3 className="font-bold p-3">{car.name}</h3>
-                            <p className="text-sm text-gray-400 mb-2">{car.description}</p>
-                            <p className="text-sm text-gray-500">{car.place} - ${car.price}/day</p>
-                            <div className="flex gap-2 mt-3">
-                                <button
-                                    onClick={() => handleEdit(car)}
-                                    className="bg-yellow-600 hover:bg-yellow-700 px-3 py-1 rounded text-sm transition"
-                                >
-                                    <Edit size={14} />
-                                </button>
-                                <button
-                                    onClick={() => deleteCar(car.id)}
-                                    className="bg-red-600 hover:bg-red-700 px-3 py-1 rounded text-sm transition"
-                                >
-                                    <Trash2 size={14} />
-                                </button>
-                            </div>
-                        </div>
-                    ))}
-                </div>
-            </div>
-
-            {/* Rentals Management */}
-            <div className="bg-slate-900 p-6 rounded-xl mt-6">
-                <h2 className="text-xl font-semibold mb-4">Rentals Management</h2>
-                <div className="space-y-4">
-                    {rentals.length === 0 ? (
-                        <p className="text-gray-400">No rentals yet.</p>
-                    ) : (
-                        rentals.map(rental => (
-                            <div key={rental.id} className="bg-slate-800 p-4 rounded-lg">
-                                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-                                    <div className="flex items-center gap-2">
-                                        <Car size={16} />
-                                        <span className="font-semibold">{rental.carName}</span>
-                                    </div>
-                                    <div className="flex items-center gap-2">
-                                        <User size={16} />
-                                        <span>{rental.customerName}</span>
-                                    </div>
-                                    <div className="flex items-center gap-2">
-                                        <Calendar size={16} />
-                                        <span>{rental.pickupDate} - {rental.returnDate}</span>
-                                    </div>
-                                    <div className="flex items-center gap-2">
-                                        <span className={`px-2 py-1 rounded text-sm ${rental.status === 'active' ? 'bg-green-600' :
-                                                rental.status === 'completed' ? 'bg-blue-600' : 'bg-red-600'
-                                            }`}>
-                                            {rental.status}
-                                        </span>
-                                        <select
-                                            value={rental.status}
-                                            onChange={(e) => updateRentalStatus(rental.id, e.target.value)}
-                                            className="bg-slate-700 p-1 rounded text-sm"
-                                        >
-                                            <option value="active">Active</option>
-                                            <option value="completed">Completed</option>
-                                            <option value="cancelled">Cancelled</option>
-                                        </select>
-                                        <button
-                                            onClick={() => deleteRental(rental.id)}
-                                            className="bg-red-600 hover:bg-red-700 px-2 py-1 rounded text-sm transition"
-                                        >
-                                            <Trash2 size={14} />
-                                        </button>
-                                    </div>
-                                </div>
-                                <div className="mt-2 text-sm text-gray-400">
-                                    Pickup: {rental.pickupLocation} | Return: {rental.returnLocation} | Total: ${rental.total}
-                                </div>
-                            </div>
-                        ))
-                    )}
-                </div>
-            </div>
-        </div>
+      <div className="min-h-[50vh] flex items-center justify-center gap-3 text-slate-400">
+        <Loader2 className="animate-spin" size={24} /> Loading admin overview...
+      </div>
     );
+  }
+
+  const stats = overview?.stats || {};
+  const recentBookings = overview?.recentBookings || [];
+  const recentPayments = overview?.recentPayments || [];
+  const currency = stats.currency || "ETB";
+
+  const cards = [
+    { label: "Registered Users", value: stats.totalUsers ?? 0, icon: Users, color: "text-blue-400" },
+    { label: "Total Vehicles", value: stats.totalCars ?? 0, icon: Car, color: "text-cyan-400" },
+    { label: "Available Vehicles", value: stats.availableCars ?? 0, icon: Car, color: "text-emerald-400" },
+    { label: "Total Bookings", value: stats.totalBookings ?? 0, icon: BookOpen, color: "text-indigo-400" },
+    { label: "Pending Bookings", value: stats.pendingBookings ?? 0, icon: Clock, color: "text-amber-400" },
+    { label: "Completed Bookings", value: stats.completedBookings ?? 0, icon: CheckCircle2, color: "text-teal-400" },
+    {
+      label: "Verified Revenue",
+      value: formatCurrency(stats.totalRevenue || 0, currency),
+      icon: CreditCard,
+      color: "text-emerald-400",
+    },
+    {
+      label: "Verified Payments",
+      value: stats.verifiedPaymentsCount ?? 0,
+      icon: CheckCircle2,
+      color: "text-purple-400",
+    },
+  ];
+
+  return (
+    <div className="space-y-6">
+      <div className="flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <h1 className="text-2xl md:text-3xl font-bold">Admin Dashboard</h1>
+          <p className="text-sm text-slate-400 mt-1">
+            Live platform overview from MongoDB and verified Chapa transactions.
+          </p>
+        </div>
+        <button
+          onClick={loadOverview}
+          className="flex items-center gap-2 bg-slate-800 hover:bg-slate-700 border border-slate-700 px-4 py-2 rounded-xl text-sm transition"
+        >
+          <RefreshCw size={15} /> Refresh
+        </button>
+      </div>
+
+      {error && (
+        <div className="flex items-center gap-2 rounded-xl border border-red-500/30 bg-red-500/10 p-4 text-sm text-red-200">
+          <AlertCircle size={18} /> {error}
+        </div>
+      )}
+
+      {overview?.paymentGateway && !overview.paymentGateway.chapaConfigured && (
+        <div className="rounded-xl border border-amber-500/30 bg-amber-500/10 p-4 text-xs text-amber-200">
+          <strong>Payment Gateway Notice:</strong> Chapa API keys are not configured yet in{" "}
+          <code>backend/.env</code>. Revenue metrics strictly reflect server-verified payments only.
+        </div>
+      )}
+
+      {/* Stat Cards */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        {cards.map((card) => {
+          const CardIcon = card.icon;
+          return (
+            <div
+              key={card.label}
+              className="bg-slate-900 border border-slate-800 rounded-2xl p-5"
+            >
+              <div className="flex items-center justify-between text-slate-400 text-sm">
+                <span>{card.label}</span>
+                <CardIcon size={18} className={card.color} />
+              </div>
+              <p className="text-2xl font-bold mt-2 text-white">{card.value}</p>
+            </div>
+          );
+        })}
+      </div>
+
+      {/* Quick Actions */}
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <Link
+          to="/admin/cars"
+          className="rounded-2xl border border-slate-800 bg-slate-900 p-4 hover:border-blue-500/40 transition flex items-center justify-between"
+        >
+          <div>
+            <p className="font-semibold">Manage Fleet</p>
+            <p className="text-xs text-slate-400">Add, edit, or upload vehicle images</p>
+          </div>
+          <ArrowRight size={18} className="text-blue-400" />
+        </Link>
+        <Link
+          to="/admin/bookings"
+          className="rounded-2xl border border-slate-800 bg-slate-900 p-4 hover:border-blue-500/40 transition flex items-center justify-between"
+        >
+          <div>
+            <p className="font-semibold">Manage Bookings</p>
+            <p className="text-xs text-slate-400">Confirm, activate, complete, or cancel</p>
+          </div>
+          <ArrowRight size={18} className="text-blue-400" />
+        </Link>
+        <Link
+          to="/admin/users"
+          className="rounded-2xl border border-slate-800 bg-slate-900 p-4 hover:border-blue-500/40 transition flex items-center justify-between"
+        >
+          <div>
+            <p className="font-semibold">Manage Users</p>
+            <p className="text-xs text-slate-400">Update roles and account status</p>
+          </div>
+          <ArrowRight size={18} className="text-blue-400" />
+        </Link>
+      </div>
+
+      {/* Recent Bookings & Payments */}
+      <div className="grid grid-cols-1 xl:grid-cols-2 gap-6">
+        <div className="bg-slate-900 border border-slate-800 rounded-2xl p-5">
+          <div className="flex items-center justify-between mb-4">
+            <h2 className="text-lg font-semibold">Recent Bookings</h2>
+            <Link to="/admin/bookings" className="text-xs text-blue-400 hover:underline">
+              View All
+            </Link>
+          </div>
+          {recentBookings.length === 0 ? (
+            <p className="text-sm text-slate-400 py-6 text-center">No bookings yet.</p>
+          ) : (
+            <div className="space-y-3">
+              {recentBookings.map((booking) => (
+                <div
+                  key={booking._id}
+                  className="rounded-xl bg-slate-950/70 border border-slate-800 p-3.5 flex items-center justify-between gap-3"
+                >
+                  <div className="min-w-0">
+                    <p className="font-semibold text-sm truncate">
+                      {booking.car?.name || "Vehicle"}{" "}
+                      <span className="font-mono text-xs text-slate-500">
+                        ({booking.bookingCode})
+                      </span>
+                    </p>
+                    <p className="text-xs text-slate-400 truncate">
+                      {booking.user?.fullName || booking.user?.email} •{" "}
+                      {formatDate(booking.pickupDate)} → {formatDate(booking.returnDate)}
+                    </p>
+                  </div>
+                  <div className="text-right shrink-0">
+                    <p className="text-xs font-semibold text-blue-400">
+                      {formatCurrency(booking.pricing?.totalPrice, booking.pricing?.currency)}
+                    </p>
+                    <span className={`inline-block mt-1 px-2 py-0.5 rounded-full text-[11px] ${getStatusBadgeClass(booking.status)}`}>
+                      {booking.status}
+                    </span>
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+
+        <div className="bg-slate-900 border border-slate-800 rounded-2xl p-5">
+          <div className="flex items-center justify-between mb-4">
+            <h2 className="text-lg font-semibold">Recent Payments</h2>
+            <Link to="/admin/reports" className="text-xs text-blue-400 hover:underline">
+              View Reports
+            </Link>
+          </div>
+          {recentPayments.length === 0 ? (
+            <p className="text-sm text-slate-400 py-6 text-center">No payments recorded yet.</p>
+          ) : (
+            <div className="space-y-3">
+              {recentPayments.map((payment) => (
+                <div
+                  key={payment._id}
+                  className="rounded-xl bg-slate-950/70 border border-slate-800 p-3.5 flex items-center justify-between gap-3"
+                >
+                  <div className="min-w-0">
+                    <p className="font-mono text-xs text-slate-200 truncate">{payment.txRef}</p>
+                    <p className="text-xs text-slate-400 truncate">
+                      {payment.user?.fullName || payment.user?.email} •{" "}
+                      {payment.booking?.bookingCode || "—"}
+                    </p>
+                  </div>
+                  <div className="text-right shrink-0">
+                    <p className="text-xs font-semibold text-emerald-400">
+                      {formatCurrency(payment.amount, payment.currency)}
+                    </p>
+                    <span className={`inline-block mt-1 px-2 py-0.5 rounded-full text-[11px] ${getStatusBadgeClass(payment.status)}`}>
+                      {payment.status}
+                    </span>
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+      </div>
+    </div>
+  );
 };
 
 export default AdminDashboard;

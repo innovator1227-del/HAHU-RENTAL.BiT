@@ -1,16 +1,42 @@
-# React + Vite
+# HAHU Rentals — Full-Stack Car Rental Platform
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A full-stack car rental platform with a React + Vite + Tailwind CSS frontend and a modular Node.js + Express + MongoDB REST API backend featuring JWT authentication, role-based access control, dynamic fleet management, overlap-safe booking reservations, and Chapa payment gateway integration.
 
-Currently, two official plugins are available:
+## Project Structure
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- `src/` — Existing React 19 + Vite + Tailwind CSS v4 frontend upgraded and connected to the REST API
+  - `src/services/` — Centralized Axios API client and modular service files
+  - `src/context/` — API-backed `AuthContext` and `CarsContext`
+  - `src/pages/` — Public, User, and Admin dashboard pages
+  - `src/routes/` — `GuestRoute`, `UserRoute`, and `AdminRoute` guards
+- `backend/` — Modular Express + Mongoose backend API (see [backend/README.md](backend/README.md))
 
-## React Compiler
+## Quick Start
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+### 1. Backend
+```bash
+cd backend
+npm install
+cp .env.example .env   # Fill in MONGODB_URI, JWT_SECRET, and Chapa keys
+npm run seed           # Creates initial admin account, settings, and sample fleet
+npm run dev            # Runs on http://localhost:5000
+```
 
-## Expanding the ESLint configuration
+### 2. Frontend
+```bash
+# In the project root
+npm install
+cp .env.example .env   # Default: VITE_API_BASE_URL=http://localhost:5000/api
+npm run dev            # Runs on http://localhost:5173
+```
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+### 3. Tests & Build
+```bash
+# Run backend automated API tests
+npm --prefix backend test
+
+# Build frontend for production
+npm run build
+```
+
+For full API endpoint documentation, MongoDB setup, and Chapa webhook/sandbox configuration, see [backend/README.md](backend/README.md).

@@ -1,86 +1,115 @@
-﻿import { createContext, useContext, useState, useEffect } from "react";
+import { createContext, useContext, useState, useEffect, useCallback } from "react";
+import authService from "../services/authService";
+import { TOKEN_STORAGE_KEY } from "../services/api";
 
 const AuthContext = createContext();
-const AUTH_USER_KEY = "authUser";
-const USERS_KEY = "users";
-const defaultUsers = [
-    { email: "tebie@gmail.com", password: "123@abc", role: "admin" },
-];
 
 export function AuthProvider({ children }) {
-    const [user, setUser] = useState(null);
-    const [users, setUsers] = useState([]);
+  const [user, setUser] = useState(null);
+  const [loading, setLoading] = useState(true);
 
-    useEffect(() => {
-        const storedUsers = localStorage.getItem(USERS_KEY);
-        if (storedUsers) {
-            setUsers(JSON.parse(storedUsers));
-        } else {
-            localStorage.setItem(USERS_KEY, JSON.stringify(defaultUsers));
-            setUsers(defaultUsers);
-        }
+  const clearSession = useCallback(() => {
+    localStorage.removeItem(TOKEN_STORAGE_KEY);
+    setUser(null);
+  }, []);
 
-        const storedUser = localStorage.getItem(AUTH_USER_KEY);
-        if (storedUser) {
-            setUser(JSON.parse(storedUser));
-        }
-    }, []);
+  const refreshUser = useCallback(async () => {
+    const token = localStorage.getItem(TOKEN_STORAGE_KEY);
+    if (!token) {
+      setUser(null);
+      setLoading(false);
+      return null;
+    }
 
-    const saveUsers = (nextUsers) => {
-        setUsers(nextUsers);
-        localStorage.setItem(USERS_KEY, JSON.stringify(nextUsers));
+    try {
+      const currentUser = await authService.getMe();
+      setUser(currentUser);
+      return currentUser;
+    } catch {
+      clearSession();
+      return null;
+    } finally {
+      setLoading(false);
+    }
+  }, [clearSession]);
+
+  useEffect(() => {
+    refreshUser();
+
+    const handleSessionExpired = () => {
+      clearSession();
     };
+    window.addEventListener("hahu:session-expired", handleSessionExpired);
+    return () => window.removeEventListener("hahu:session-expired", handleSessionExpired);
+  }, [refreshUser, clearSession]);
 
-    const login = (email, password, role) => {
-        const normalizedEmail = email.trim().toLowerCase();
-        const foundUser = users.find(
-            (item) =>
-                item.email === normalizedEmail &&
-                item.password === password &&
-                item.role === role
-        );
+  const login = async (email, password, role = "user") => {
+    try {
+      const normalizedEmail = email.trim().toLowerCase();
+      const result =
+        role === "admin"
+          ? await authService.adminLogin({ email: normalizedEmail, password })
+          : await authService.login({ email: normalizedEmail, password, role });
 
-        if (!foundUser) {
-            return { success: false, error: "Email, password, or role is incorrect." };
-        }
+      localStorage.setItem(TOKEN_STORAGE_KEY, result.token);
+      setUser(result.user);
+      return { success: true, user: result.user };
+    } catch (error) {
+      return { success: false, error: error.message || "Unable to sign in." };
+    }
+  };
 
-        const authUser = { email: foundUser.email, role: foundUser.role };
-        setUser(authUser);
-        localStorage.setItem(AUTH_USER_KEY, JSON.stringify(authUser));
-        return { success: true };
-    };
+  const register = async ({ fullName, email, password, phone }) => {
+    try {
+      const result = await authService.register({
+        fullName: fullName.trim(),
+        email: email.trim().toLowerCase(),
+        password,
+        phone: phone?.trim() || "",
+      });
 
-    const register = ({ email, password, role = "user" }) => {
-        const normalizedEmail = email.trim().toLowerCase();
-        const emailTaken = users.some((item) => item.email === normalizedEmail);
+      localStorage.setItem(TOKEN_STORAGE_KEY, result.token);
+      setUser(result.user);
+      return { success: true, user: result.user };
+    } catch (error) {
+      return { success: false, error: error.message || "Unable to create account." };
+    }
+  };
 
-        if (emailTaken) {
-            return { success: false, error: "That email is already registered." };
-        }
+  const logout = async () => {
+    try {
+      if (localStorage.getItem(TOKEN_STORAGE_KEY)) {
+        await authService.logout();
+      }
+    } catch {
+      // Proceed to clear local session even if server call fails
+    } finally {
+      clearSession();
+    }
+  };
 
-        const newUser = { email: normalizedEmail, password, role };
-        const nextUsers = [...users, newUser];
-        saveUsers(nextUsers);
+  const updateUserState = (nextUser) => {
+    setUser(nextUser);
+  };
 
-        const authUser = { email: normalizedEmail, role };
-        setUser(authUser);
-        localStorage.setItem(AUTH_USER_KEY, JSON.stringify(authUser));
+  const isAdmin = () => user?.role === "admin";
 
-        return { success: true };
-    };
-
-    const logout = () => {
-        setUser(null);
-        localStorage.removeItem(AUTH_USER_KEY);
-    };
-
-    const isAdmin = () => user?.role === "admin";
-
-    return (
-        <AuthContext.Provider value={{ user, users, login, logout, register, isAdmin }}>
-            {children}
-        </AuthContext.Provider>
-    );
+  return (
+    <AuthContext.Provider
+      value={{
+        user,
+        loading,
+        login,
+        logout,
+        register,
+        refreshUser,
+        updateUserState,
+        isAdmin,
+      }}
+    >
+      {children}
+    </AuthContext.Provider>
+  );
 }
 
 export const useAuth = () => useContext(AuthContext);
