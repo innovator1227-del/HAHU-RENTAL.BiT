@@ -7,7 +7,6 @@ import {
   UserPlus,
   Shield,
   LogOut,
-  ArrowLeft,
 } from "lucide-react";
 import Logo from "../assets/Car.png";
 import { useAuth } from "../context/AuthContext";

@@ -7,7 +7,7 @@ const Register = () => {
   const { register } = useAuth();
 
   return (
-    <div className="min-h-screen bg-slate-950 bg-[radial-gradient(circle_at_top_left,_rgba(59,130,246,0.16),transparent_30%),radial-gradient(circle_at_bottom_right,_rgba(16,185,129,0.14),transparent_28%)] flex items-center justify-center px-4 py-10">
+    <div className="flex-1 bg-slate-950 bg-[radial-gradient(circle_at_top_left,_rgba(59,130,246,0.16),transparent_30%),radial-gradient(circle_at_bottom_right,_rgba(16,185,129,0.14),transparent_28%)] flex items-center justify-center px-4 py-12">
       <div className="w-full max-w-5xl grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
         <div className="space-y-6 text-white px-2">
           <Link

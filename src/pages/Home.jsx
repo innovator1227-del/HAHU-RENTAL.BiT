@@ -62,7 +62,9 @@ const Home = () => {
         setReviews(recentReviews || []);
       } catch (err) {
         if (!active) return;
-        setError(err.message || "Unable to load live fleet information right now.");
+        setError(
+          err.message || "Unable to load live fleet information right now.",
+        );
       } finally {
         if (active) setLoading(false);
       }
@@ -137,35 +139,12 @@ const Home = () => {
     navigate(`/cars${query ? `?${query}` : ""}`);
   };
 
-  const displayedVehicles = featuredCars.length > 0 ? featuredCars : popularCars;
+  const displayedVehicles =
+    featuredCars.length > 0 ? featuredCars : popularCars;
   const currency = stats?.currency || "ETB";
 
   return (
-    <div className="min-h-screen bg-slate-950 text-white">
-      {/* TOP NAVBAR */}
-      <header className="sticky top-0 z-50 bg-slate-950/90 backdrop-blur border-b border-slate-800/80 text-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex items-center justify-between">
-          <Link to="/" className="text-xl sm:text-2xl font-bold tracking-tight text-white">
-            HAHU <span className="text-blue-500">RENTALS</span>
-          </Link>
-
-          <div className="flex items-center gap-3">
-            <Link
-              to="/login"
-              className="px-4 py-2 rounded-lg border border-slate-700 text-sm font-medium hover:bg-slate-800 transition"
-            >
-              Login
-            </Link>
-            <Link
-              to="/register"
-              className="px-4 py-2 rounded-lg bg-blue-600 text-white text-sm font-medium hover:bg-blue-700 transition"
-            >
-              Register
-            </Link>
-          </div>
-        </div>
-      </header>
-
+    <div className="bg-slate-950 text-white">
       {/* HERO SECTION */}
       <section className="relative overflow-hidden py-10 md:py-14 bg-[radial-gradient(circle_at_top_right,_rgba(37,99,235,0.18),transparent_40%)]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6">
@@ -237,7 +216,7 @@ const Home = () => {
               <div>
                 <p className="text-xs text-slate-400">Available Cars</p>
                 <p className="text-xl font-bold">
-                  {loading ? "—" : stats?.availableCars ?? 0}
+                  {loading ? "—" : (stats?.availableCars ?? 0)}
                 </p>
               </div>
             </div>
@@ -249,7 +228,7 @@ const Home = () => {
               <div>
                 <p className="text-xs text-slate-400">Active Locations</p>
                 <p className="text-xl font-bold">
-                  {loading ? "—" : stats?.locationsCount ?? 0}
+                  {loading ? "—" : (stats?.locationsCount ?? 0)}
                 </p>
               </div>
             </div>
@@ -261,7 +240,7 @@ const Home = () => {
               <div>
                 <p className="text-xs text-slate-400">Registered Customers</p>
                 <p className="text-xl font-bold">
-                  {loading ? "—" : stats?.totalCustomers ?? 0}
+                  {loading ? "—" : (stats?.totalCustomers ?? 0)}
                 </p>
               </div>
             </div>
@@ -273,7 +252,7 @@ const Home = () => {
               <div>
                 <p className="text-xs text-slate-400">Completed Trips</p>
                 <p className="text-xl font-bold">
-                  {loading ? "—" : stats?.completedBookings ?? 0}
+                  {loading ? "—" : (stats?.completedBookings ?? 0)}
                 </p>
               </div>
             </div>
@@ -288,13 +267,18 @@ const Home = () => {
           className="bg-slate-900 border border-slate-800 rounded-2xl shadow-xl p-5 grid grid-cols-1 md:grid-cols-4 gap-4"
         >
           <div className="relative">
-            <MapPin size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
+            <MapPin
+              size={16}
+              className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400"
+            />
             <input
               type="text"
               list="hahu-locations"
               placeholder="Pickup Location"
               value={searchForm.place}
-              onChange={(e) => setSearchForm((p) => ({ ...p, place: e.target.value }))}
+              onChange={(e) =>
+                setSearchForm((p) => ({ ...p, place: e.target.value }))
+              }
               className="w-full bg-slate-950 border border-slate-700 rounded-xl pl-10 pr-4 py-3 text-sm outline-none focus:border-blue-500"
             />
             <datalist id="hahu-locations">
@@ -308,7 +292,9 @@ const Home = () => {
             type="date"
             aria-label="Pickup date"
             value={searchForm.pickupDate}
-            onChange={(e) => setSearchForm((p) => ({ ...p, pickupDate: e.target.value }))}
+            onChange={(e) =>
+              setSearchForm((p) => ({ ...p, pickupDate: e.target.value }))
+            }
             className="w-full bg-slate-950 border border-slate-700 rounded-xl px-4 py-3 text-sm outline-none focus:border-blue-500"
           />
 
@@ -317,7 +303,9 @@ const Home = () => {
             aria-label="Return date"
             value={searchForm.returnDate}
             min={searchForm.pickupDate || undefined}
-            onChange={(e) => setSearchForm((p) => ({ ...p, returnDate: e.target.value }))}
+            onChange={(e) =>
+              setSearchForm((p) => ({ ...p, returnDate: e.target.value }))
+            }
             className="w-full bg-slate-950 border border-slate-700 rounded-xl px-4 py-3 text-sm outline-none focus:border-blue-500"
           />
 
@@ -335,7 +323,10 @@ const Home = () => {
         <section className="max-w-7xl mx-auto px-4 sm:px-6 mt-10">
           <div className="flex items-center gap-3 rounded-2xl border border-amber-500/30 bg-amber-500/10 p-4 text-sm text-amber-200">
             <AlertCircle size={18} className="shrink-0" />
-            <span>{error} Make sure the backend server and MongoDB database are running.</span>
+            <span>
+              {error} Make sure the backend server and MongoDB database are
+              running.
+            </span>
           </div>
         </section>
       )}
@@ -343,7 +334,9 @@ const Home = () => {
       {/* CATEGORIES FROM DATABASE */}
       {stats?.categories?.length > 0 && (
         <section className="max-w-7xl mx-auto px-4 sm:px-6 mt-16">
-          <h2 className="text-2xl sm:text-3xl font-bold mb-6">Browse by Category</h2>
+          <h2 className="text-2xl sm:text-3xl font-bold mb-6">
+            Browse by Category
+          </h2>
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
             {stats.categories.map((cat) => (
               <Link
@@ -352,7 +345,9 @@ const Home = () => {
                 className="rounded-2xl border border-slate-800 bg-slate-900 p-4 hover:border-blue-500/50 hover:bg-slate-800/80 transition text-center"
               >
                 <p className="font-semibold text-white">{cat.name}</p>
-                <p className="text-xs text-slate-400 mt-1">{cat.count} vehicles</p>
+                <p className="text-xs text-slate-400 mt-1">
+                  {cat.count} vehicles
+                </p>
                 <p className="text-xs text-blue-400 mt-2">
                   From {formatCurrency(cat.minPrice, currency)}/day
                 </p>
@@ -367,7 +362,9 @@ const Home = () => {
         <div className="flex flex-wrap items-center justify-between gap-4 mb-8">
           <div>
             <h2 className="text-2xl sm:text-3xl font-bold">
-              {featuredCars.length > 0 ? "Featured Vehicles" : "Available Fleet"}
+              {featuredCars.length > 0
+                ? "Featured Vehicles"
+                : "Available Fleet"}
             </h2>
             <p className="text-sm text-slate-400 mt-1">
               Live vehicles directly from our database
@@ -390,7 +387,8 @@ const Home = () => {
             <Car size={36} className="mx-auto mb-3 text-slate-600" />
             <p className="font-medium text-white">No vehicles published yet</p>
             <p className="text-sm mt-1">
-              Administrators can add vehicles or run the database seed script to populate the fleet.
+              Administrators can add vehicles or run the database seed script to
+              populate the fleet.
             </p>
           </div>
         ) : (
@@ -425,14 +423,17 @@ const Home = () => {
                 <div className="p-5 flex flex-col flex-1">
                   <div className="flex items-start justify-between gap-2">
                     <div>
-                      <h3 className="text-lg font-bold text-white">{car.name}</h3>
+                      <h3 className="text-lg font-bold text-white">
+                        {car.name}
+                      </h3>
                       <p className="text-xs text-slate-400 mt-0.5 flex items-center gap-1">
                         <MapPin size={12} /> {car.place} • {car.brand}
                       </p>
                     </div>
                     {car.reviewCount > 0 && (
                       <span className="inline-flex items-center gap-1 text-xs text-yellow-400 font-medium">
-                        <Star size={12} fill="currentColor" /> {car.averageRating}
+                        <Star size={12} fill="currentColor" />{" "}
+                        {car.averageRating}
                       </span>
                     )}
                   </div>
@@ -454,7 +455,10 @@ const Home = () => {
                   <div className="mt-5 pt-4 border-t border-slate-800 flex items-center justify-between">
                     <div>
                       <p className="text-blue-400 font-bold text-lg">
-                        {formatCurrency(car.pricePerDay, car.currency || currency)}
+                        {formatCurrency(
+                          car.pricePerDay,
+                          car.currency || currency,
+                        )}
                       </p>
                       <p className="text-xs text-slate-500">per day</p>
                     </div>
@@ -475,14 +479,17 @@ const Home = () => {
       {/* POPULAR BRANDS */}
       {stats?.brands?.length > 0 && (
         <section className="max-w-7xl mx-auto px-4 sm:px-6 mt-16">
-          <h2 className="text-xl font-bold mb-4 text-slate-200">Popular Brands in Our Fleet</h2>
+          <h2 className="text-xl font-bold mb-4 text-slate-200">
+            Popular Brands in Our Fleet
+          </h2>
           <div className="flex flex-wrap gap-3">
             {stats.brands.map((brand) => (
               <span
                 key={brand.name}
                 className="rounded-full border border-slate-700 bg-slate-900 px-4 py-2 text-sm text-slate-200"
               >
-                {brand.name} <span className="text-slate-500 ml-1">({brand.count})</span>
+                {brand.name}{" "}
+                <span className="text-slate-500 ml-1">({brand.count})</span>
               </span>
             ))}
           </div>
@@ -491,7 +498,9 @@ const Home = () => {
 
       {/* SERVICES */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 mt-16">
-        <h2 className="text-2xl sm:text-3xl font-bold mb-8">Why Choose HAHU Rentals</h2>
+        <h2 className="text-2xl sm:text-3xl font-bold mb-8">
+          Why Choose HAHU Rentals
+        </h2>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {services.map((service) => {
             const Icon = service.icon;
@@ -503,8 +512,12 @@ const Home = () => {
                 <div className="h-11 w-11 rounded-xl bg-blue-600/20 text-blue-400 flex items-center justify-center mb-4">
                   <Icon size={22} />
                 </div>
-                <h3 className="text-lg font-semibold text-white mb-2">{service.title}</h3>
-                <p className="text-sm text-slate-400 leading-6">{service.desc}</p>
+                <h3 className="text-lg font-semibold text-white mb-2">
+                  {service.title}
+                </h3>
+                <p className="text-sm text-slate-400 leading-6">
+                  {service.desc}
+                </p>
               </div>
             );
           })}
@@ -513,10 +526,13 @@ const Home = () => {
 
       {/* CUSTOMER REVIEWS (DYNAMIC) */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 mt-16 mb-16">
-        <h2 className="text-2xl sm:text-3xl font-bold mb-8">Customer Reviews</h2>
+        <h2 className="text-2xl sm:text-3xl font-bold mb-8">
+          Customer Reviews
+        </h2>
         {reviews.length === 0 ? (
           <div className="rounded-2xl border border-slate-800 bg-slate-900 p-8 text-center text-sm text-slate-400">
-            No customer reviews yet. Be the first to review a vehicle after your trip!
+            No customer reviews yet. Be the first to review a vehicle after your
+            trip!
           </div>
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -530,7 +546,9 @@ const Home = () => {
                     <Star key={i} size={14} fill="currentColor" />
                   ))}
                 </div>
-                <p className="text-sm text-slate-300 leading-6 mb-4">"{review.comment}"</p>
+                <p className="text-sm text-slate-300 leading-6 mb-4">
+                  "{review.comment}"
+                </p>
                 <div className="text-xs text-slate-400">
                   <span className="font-semibold text-white">
                     {review.user?.fullName || "Customer"}
@@ -542,10 +560,6 @@ const Home = () => {
           </div>
         )}
       </section>
-
-      <footer className="border-t border-slate-800 bg-slate-950 text-slate-500 text-center py-8 text-sm">
-        © {new Date().getFullYear()} HAHU Rentals. All rights reserved.
-      </footer>
     </div>
   );
 };

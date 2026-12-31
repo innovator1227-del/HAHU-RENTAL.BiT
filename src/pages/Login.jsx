@@ -5,7 +5,7 @@ export default function Login() {
   const navigate = useNavigate();
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-linear-to-br from-slate-950 via-slate-900 to-slate-800 px-4 py-10">
+    <div className="flex-1 flex items-center justify-center bg-linear-to-br from-slate-950 via-slate-900 to-slate-800 px-4 py-12">
       <div className="w-full max-w-2xl rounded-3xl bg-white/5 backdrop-blur-xl p-8 md:p-10 shadow-2xl border border-white/10">
         <Link
           to="/"
@@ -59,10 +59,6 @@ export default function Login() {
               <span className="text-xs font-normal text-slate-300">Create account</span>
             </div>
           </button>
-        </div>
-
-        <div className="mt-10 text-center text-xs text-slate-500">
-          © {new Date().getFullYear()} HAHU Rentals. All rights reserved.
         </div>
       </div>
     </div>

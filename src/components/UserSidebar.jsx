@@ -22,13 +22,12 @@ const UserSidebar = ({ isOpen }) => {
 
     return (
         <aside
-            className={`min-h-screen bg-slate-900 text-white transition-all duration-500
-               ${isOpen ? "w-64" : "w-0 md:w-20"} 
-              fixed md:relative z-50`}
+            className={`fixed top-16 bottom-0 left-0 z-40 overflow-hidden border-r border-slate-800 bg-slate-900 text-white transition-all duration-300
+               ${isOpen ? "w-64" : "w-0 md:w-20"}`}
         >
 
             {/* Scrollable Menu */}
-            <div className="h-[calc(100%-64px)] overflow-y-auto p-1 space-y-2">
+            <div className="h-full overflow-y-auto p-1 space-y-2">
 
 
                 {/* Dashboard */}
