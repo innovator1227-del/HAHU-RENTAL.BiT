@@ -5,11 +5,16 @@ import Footer from "../components/Footer";
 
 const PublicLayout = () => {
   return (
-    <div id="top" className="min-h-screen bg-slate-950 text-white flex flex-col">
-      <Header />
+    <div
+      id="top"
+      className="min-h-screen bg-slate-950 text-white flex flex-col"
+    >
+      <Header showSidebarToggle={false} />
+
       <main className="flex-1 flex flex-col">
         <Outlet />
       </main>
+
       <Footer />
     </div>
   );

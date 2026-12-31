@@ -1,10 +1,9 @@
 import { useState } from "react";
 import { Menu, Search, User, Shield, LogOut } from "lucide-react";
-import Logo from "../assets/Car.png";
 import { useAuth } from "../context/AuthContext";
 import { useNavigate } from "react-router-dom";
 
-const Header = ({ toggleSidebar, closeSidebar }) => {
+const Header = ({ toggleSidebar, closeSidebar, showSidebarToggle = true }) => {
   const { user, logout, isAdmin } = useAuth();
   const navigate = useNavigate();
   const [searchTerm, setSearchTerm] = useState("");
@@ -17,104 +16,119 @@ const Header = ({ toggleSidebar, closeSidebar }) => {
 
   const handleSearch = (e) => {
     e.preventDefault();
+
     const trimmed = searchTerm.trim();
     if (!trimmed) return;
-    if (isAdmin()) {
-      navigate(`/admin/cars?search=${encodeURIComponent(trimmed)}`);
-    } else {
-      navigate(`/cars?search=${encodeURIComponent(trimmed)}`);
-    }
+
+    navigate(
+      `${isAdmin() ? "/admin/cars" : "/cars"}?search=${encodeURIComponent(trimmed)}`,
+    );
   };
 
   return (
-    <header className="sticky top-0 flex items-center justify-between bg-slate-900/95 backdrop-blur border-b border-slate-800 text-white px-4 py-3 shadow-md z-50 h-16">
-      <div className="flex items-center gap-3">
-        <img
-          src={Logo}
-          alt="HAHU Rentals"
-          className="w-8 h-8 object-contain rounded-full bg-slate-800 p-0.5"
-        />
+    <header
+      className="sticky top-0 z-40 h-16 flex items-center justify-between
+      gap-3 px-4 md:px-6 bg-slate-900/95 backdrop-blur
+      border-b border-slate-800 shadow-md"
+    >
+      {/* Left Header Section */}
+      <div className="flex items-center gap-4">
+        {showSidebarToggle ? (
+          <>
+            <button
+              type="button"
+              onClick={toggleSidebar}
+              aria-label="Toggle sidebar"
+              className="p-2 rounded-lg hover:bg-slate-800 transition shrink-0 cursor-pointer"
+            >
+              <Menu size={21} />
+            </button>
 
-        {toggleSidebar && (
+            <h1 className="text-sm md:text-base font-bold tracking-wide text-slate-100">
+              Car Rental
+              <span className="text-sky-400 ml-1.5">& Ride Platform</span>
+            </h1>
+          </>
+        ) : (
           <button
             type="button"
-            onClick={toggleSidebar}
-            aria-label="Toggle navigation sidebar"
-            className="cursor-pointer hover:bg-slate-800 p-1.5 rounded-lg transition"
+            onClick={() => navigate("/")}
+            className="flex items-center gap-2 text-sm font-semibold
+      text-slate-300 hover:text-sky-400 transition-colors whitespace-nowrap"
           >
-            <Menu size={20} />
+            Car Rental
           </button>
         )}
-
-        <button
-          type="button"
-          onClick={() =>
-            navigate(user ? (isAdmin() ? "/admin" : "/main") : "/")
-          }
-          className="font-bold text-sm md:text-lg tracking-tight hover:text-sky-700 transition"
-        >
-          HAHU Rentals
-        </button>
       </div>
-
+      {/* Search */}
       <form
         onSubmit={handleSearch}
-        className="hidden md:flex items-center bg-slate-800/90 border border-slate-700/60 px-3 py-1.5 rounded-lg w-72 focus-within:border-blue-500 transition"
+        className="hidden md:flex items-center gap-2 bg-slate-800
+        border border-slate-700 px-3 py-2 rounded-lg
+        w-full max-w-md focus-within:border-sky-500 transition"
       >
-        <Search size={16} className="text-slate-400" />
+        <Search size={18} className="text-slate-400 shrink-0" />
         <input
           type="text"
           value={searchTerm}
           onChange={(e) => setSearchTerm(e.target.value)}
           placeholder="Search vehicles..."
-          className="bg-transparent outline-none ml-2 text-sm w-full placeholder-slate-400"
+          className="bg-transparent outline-none text-sm w-full
+          placeholder-slate-400"
         />
       </form>
 
-      <div className="flex items-center gap-5">
+      {/* Account Actions */}
+      <div className="flex items-center gap-2 md:gap-4">
         {!user ? (
           <>
             <button
               onClick={() => navigate("/login")}
-              className="flex items-center bg-sky-600 hover:bg-sky-700 px-4 py-2 rounded-lg text-xs md:text-sm font-medium transition-colors"
+              className="px-3 py-2 rounded-lg bg-sky-600
+              hover:bg-sky-700 text-sm font-medium transition"
             >
-              <span className="hidden sm:inline">Login</span>
+              Login
             </button>
+
             <button
               onClick={() => navigate("/register")}
-              className="flex items-center gap-1.5 bg-emerald-600 hover:bg-emerald-700 px-5 py-2 rounded-lg text-xs md:text-sm font-medium transition-colors"
+              className="px-3 py-2 rounded-lg bg-emerald-600
+              hover:bg-emerald-700 text-sm font-medium transition"
             >
-              <span className="hidden sm:inline">Register</span>
+              Register
             </button>
           </>
         ) : (
           <>
             <button
-              type="button"
               onClick={() =>
                 navigate(isAdmin() ? "/admin/settings" : "/profile")
               }
-              className="hidden sm:flex items-center gap-2 rounded-lg bg-slate-800 hover:bg-slate-700 px-3 py-1.5 text-xs md:text-sm transition"
+              className="hidden sm:flex items-center gap-2 px-3 py-2
+              rounded-lg bg-slate-800 hover:bg-slate-700 text-sm transition"
             >
-              <User size={15} className="text-sky-700" />
+              <User size={18} className="text-sky-400" />
               <span className="max-w-32 truncate">
                 {user.fullName || user.email}
               </span>
             </button>
+
             {isAdmin() && (
               <button
                 onClick={() => navigate("/admin")}
-                className="flex items-center gap-1.5 bg-sky-800 hover:bg-sky-900 px-3 py-1.5 rounded-lg text-xs md:text-sm font-medium transition-colors"
+                className="flex items-center gap-2 px-3 py-2
+                rounded-lg bg-sky-800 hover:bg-sky-900 text-sm transition"
               >
-                <Shield size={15} />
+                <Shield size={18} />
                 <span className="hidden sm:inline">Admin</span>
               </button>
             )}
+
             <button
               onClick={handleLogout}
-              className="flex items-center gap-1.5 bg-red-600 hover:bg-red-700 px-3 py-1.5 rounded-lg text-xs md:text-sm font-medium transition-colors"
+              className="flex items-center gap-4 px-4 py-2
+              rounded-lg bg-red-600 hover:bg-red-700 text-sm transition"
             >
-              <LogOut size={15} />
               <span className="hidden sm:inline">Logout</span>
             </button>
           </>
