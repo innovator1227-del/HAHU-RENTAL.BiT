@@ -54,7 +54,7 @@ const Header = ({ toggleSidebar, closeSidebar, showSidebarToggle = true }) => {
             type="button"
             onClick={() => navigate("/")}
             className="flex items-center gap-2 text-sm font-semibold
-      text-slate-300 hover:text-sky-400 transition-colors whitespace-nowrap"
+           text-slate-300 hover:text-sky-400 transition-colors whitespace-nowrap cursor-pointer"
           >
             Car Rental
           </button>
@@ -85,7 +85,7 @@ const Header = ({ toggleSidebar, closeSidebar, showSidebarToggle = true }) => {
             <button
               onClick={() => navigate("/login")}
               className="px-3 py-2 rounded-lg bg-sky-600
-              hover:bg-sky-700 text-sm font-medium transition"
+              hover:bg-sky-700 text-sm font-medium transition cursor-pointer"
             >
               Login
             </button>
@@ -93,7 +93,7 @@ const Header = ({ toggleSidebar, closeSidebar, showSidebarToggle = true }) => {
             <button
               onClick={() => navigate("/register")}
               className="px-3 py-2 rounded-lg bg-emerald-600
-              hover:bg-emerald-700 text-sm font-medium transition"
+              hover:bg-emerald-700 text-sm font-medium transition cursor-pointer"
             >
               Register
             </button>
@@ -105,7 +105,7 @@ const Header = ({ toggleSidebar, closeSidebar, showSidebarToggle = true }) => {
                 navigate(isAdmin() ? "/admin/settings" : "/profile")
               }
               className="hidden sm:flex items-center gap-2 px-3 py-2
-              rounded-lg bg-slate-800 hover:bg-slate-700 text-sm transition"
+              rounded-lg bg-slate-800 hover:bg-slate-700 text-sm transition cursor-pointer"
             >
               <User size={18} className="text-sky-400" />
               <span className="max-w-32 truncate">
@@ -117,7 +117,7 @@ const Header = ({ toggleSidebar, closeSidebar, showSidebarToggle = true }) => {
               <button
                 onClick={() => navigate("/admin")}
                 className="flex items-center gap-2 px-3 py-2
-                rounded-lg bg-sky-800 hover:bg-sky-900 text-sm transition"
+                rounded-lg bg-sky-800 hover:bg-sky-900 text-sm transition cursor-pointer"
               >
                 <Shield size={18} />
                 <span className="hidden sm:inline">Admin</span>
@@ -127,7 +127,7 @@ const Header = ({ toggleSidebar, closeSidebar, showSidebarToggle = true }) => {
             <button
               onClick={handleLogout}
               className="flex items-center gap-4 px-4 py-2
-              rounded-lg bg-red-600 hover:bg-red-700 text-sm transition"
+              rounded-lg bg-red-600 hover:bg-red-700 text-sm transition cursor-pointer"
             >
               <span className="hidden sm:inline">Logout</span>
             </button>

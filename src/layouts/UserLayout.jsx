@@ -21,7 +21,7 @@ const UserLayout = () => {
   }, []);
 
   return (
-    <div className="min-h-screen bg-slate-950 text-white">
+    <div className="min-h-screen bg-slate-950 text-white font-stretch-50%">
       {/* Fixed Sidebar */}
       <UserSidebar isOpen={isOpen} />
 

@@ -16,7 +16,7 @@ import {
   ChevronDown,
 } from "lucide-react";
 
-import Logo from "../assets/Car.png";
+import Logo from "../assets/Image4.jpeg";
 
 const menuItems = [
   { to: "/main", label: "Dashboard", icon: LayoutDashboard },
@@ -47,13 +47,14 @@ const UserSidebar = ({ isOpen }) => {
       ${isOpen ? "w-64" : "w-20"}`}
     >
       {/* Logo and Brand */}
-      <div className="h-16 flex items-center px-4 border-b border-slate-800">
+      <div className="h-20 flex items-center px-4 border-b border-slate-800">
         <img
           src={Logo}
           alt="HAHU Rentals"
-          className="w-9 h-9 shrink-0 object-contain rounded-full bg-slate-800 p-1"
+          className="w-12 h-12 object-contain shrink-0
+            rounded-xl bg-white p-1.5 shadow-lg
+            shadow-sky-500/20"
         />
-
         <div
           className={`ml-3 whitespace-nowrap overflow-hidden transition-all duration-200
           ${isOpen ? "opacity-100 w-auto" : "opacity-0 w-0 ml-0"}`}

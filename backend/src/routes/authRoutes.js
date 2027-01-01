@@ -11,9 +11,27 @@ import {
 
 const router = Router();
 
-router.post("/register", authLimiter, registerValidator, validateRequest, authController.register);
-router.post("/login", authLimiter, loginValidator, validateRequest, authController.login);
-router.post("/admin/login", authLimiter, loginValidator, validateRequest, authController.adminLogin);
+router.post(
+  "/register",
+  authLimiter,
+  registerValidator,
+  validateRequest,
+  authController.register,
+);
+router.post(
+  "/login",
+  authLimiter,
+  loginValidator,
+  validateRequest,
+  authController.login,
+);
+router.post(
+  "/admin/login",
+  authLimiter,
+  loginValidator,
+  validateRequest,
+  authController.adminLogin,
+);
 router.post("/logout", authenticate, authController.logout);
 router.get("/me", authenticate, authController.getMe);
 router.patch(
@@ -21,7 +39,7 @@ router.patch(
   authenticate,
   changePasswordValidator,
   validateRequest,
-  authController.changePassword
+  authController.changePassword,
 );
 
 export default router;

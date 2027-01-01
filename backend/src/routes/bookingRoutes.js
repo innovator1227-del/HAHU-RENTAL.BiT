@@ -18,25 +18,35 @@ router.get("/availability", bookingController.checkAvailability);
 router.use(authenticate);
 
 // Authenticated user booking endpoints
-router.post("/", createBookingValidator, validateRequest, bookingController.createBooking);
+router.post(
+  "/",
+  createBookingValidator,
+  validateRequest,
+  bookingController.createBooking,
+);
 router.get("/my", bookingController.getMyBookings);
 
 // Admin all-bookings endpoint (must come before /:id)
 router.get("/", requireAdmin, bookingController.getAllBookings);
 
-router.get("/:id", bookingIdParamValidator, validateRequest, bookingController.getBookingById);
+router.get(
+  "/:id",
+  bookingIdParamValidator,
+  validateRequest,
+  bookingController.getBookingById,
+);
 router.patch(
   "/:id/cancel",
   cancelBookingValidator,
   validateRequest,
-  bookingController.cancelBooking
+  bookingController.cancelBooking,
 );
 router.patch(
   "/:id/status",
   requireAdmin,
   updateBookingStatusValidator,
   validateRequest,
-  bookingController.updateBookingStatus
+  bookingController.updateBookingStatus,
 );
 
 export default router;

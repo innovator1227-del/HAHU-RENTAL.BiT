@@ -16,8 +16,20 @@ const router = Router();
 // Public vehicle browsing endpoints
 router.get("/featured", carController.getFeaturedCars);
 router.get("/filters", carController.getFilterMetadata);
-router.get("/", optionalAuth, listCarsQueryValidator, validateRequest, carController.listCars);
-router.get("/:id", optionalAuth, carIdParamValidator, validateRequest, carController.getCarById);
+router.get(
+  "/",
+  optionalAuth,
+  listCarsQueryValidator,
+  validateRequest,
+  carController.listCars,
+);
+router.get(
+  "/:id",
+  optionalAuth,
+  carIdParamValidator,
+  validateRequest,
+  carController.getCarById,
+);
 
 // Admin-only vehicle management endpoints
 router.post(
@@ -27,7 +39,7 @@ router.post(
   uploadCarImages.array("images", 6),
   createCarValidator,
   validateRequest,
-  carController.createCar
+  carController.createCar,
 );
 router.put(
   "/:id",
@@ -36,7 +48,7 @@ router.put(
   uploadCarImages.array("images", 6),
   updateCarValidator,
   validateRequest,
-  carController.updateCar
+  carController.updateCar,
 );
 router.patch(
   "/:id",
@@ -45,7 +57,7 @@ router.patch(
   uploadCarImages.array("images", 6),
   updateCarValidator,
   validateRequest,
-  carController.updateCar
+  carController.updateCar,
 );
 router.delete(
   "/:id",
@@ -53,7 +65,7 @@ router.delete(
   requireAdmin,
   carIdParamValidator,
   validateRequest,
-  carController.deleteCar
+  carController.deleteCar,
 );
 router.post(
   "/:id/images",
@@ -62,7 +74,7 @@ router.post(
   carIdParamValidator,
   validateRequest,
   uploadCarImages.array("images", 6),
-  carController.uploadImages
+  carController.uploadImages,
 );
 router.delete(
   "/:id/images",
@@ -70,7 +82,7 @@ router.delete(
   requireAdmin,
   carIdParamValidator,
   validateRequest,
-  carController.removeImage
+  carController.removeImage,
 );
 
 export default router;
